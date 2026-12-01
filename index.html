@@ -1166,7 +1166,7 @@ function bdPending(col,match,patch,add){PENDING.push({col,match,patch,add,ts:Dat
 function applyPending(){const cut=Date.now()-15*60000;PENDING.filter(x=>x.ts>cut).forEach(p=>{if(p.add&&!(S[p.col]||[]).some(p.match))S[p.col].push(p.add);(S[p.col]||[]).forEach(x=>{if(p.match(x))Object.assign(x,p.patch)})})}
 async function bdPost(payload,onOk){
   const pin=lsGet('tm-pin'),me=lsGet('tm-me');
-  if(!pin||!me){BD_NEXT={payload,onOk};const ppl=partnersSorted().map(x=>[x.name,x.name+' · شريك']).concat(S.staff.filter(x=>x.active!=='no'&&x.type!=='contract').map(x=>[x.name,x.name+(x.title?' · '+x.title:'')]));
+  if(!pin||!me){BD_NEXT={payload,onOk};const ppl=partnersSorted().map(x=>[x.name,x.name]);
     openModal(`<div class="sheet-h"><h2>${pin?'اسمك':'اسمك ورمز الكتابة'}</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
     <div class="sheet-b"><div class="f"><label class="fl" for="bdMe">الاسم</label><select id="bdMe"><option value="">اختر اسمك</option>${ppl.map(([v,t])=>`<option value="${esc(v)}" ${me===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     ${pin?'':`<div class="f"><label class="fl" for="bdPin">الرمز</label><input type="password" id="bdPin" inputmode="numeric" autocomplete="off"></div>`}</div>
