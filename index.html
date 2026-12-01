@@ -556,6 +556,23 @@ h4.sub{margin:12px 0 6px;font-size:13.5px;font-weight:700;color:var(--fg-2)}
 @media (max-width:620px){.pgrid,.three,.pq,.keys{grid-template-columns:1fr}.months span{font-size:0}.months span::before{content:attr(data-n);font-size:11px}.strip i span{display:none}.hrow{grid-template-columns:1fr;gap:4px}}
 .qbars{display:grid;gap:10px}.qrow{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center}.qrow .ql{font-weight:600}.qrow .ql small{display:block;font-weight:400;color:var(--fg-3)}.qrow .qv{font-size:12.5px;color:var(--fg-2);white-space:nowrap}
 .tabs.simple{gap:8px}.tabs.simple .tab{font-size:16px;padding:10px 18px;border-color:var(--line)}.tabs.simple .tab[aria-selected="true"]{border-color:var(--accent)}.inbox-g{margin-top:14px}.list .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}.ptw td.ok{color:var(--ok);font-weight:700}.pbox.lead .lh span{font-size:12px;color:rgba(16,15,13,.55)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.dcard{background:#fff;color:#100f0d;border-radius:12px;padding:12px 14px;border:1px solid rgba(0,0,0,.06);display:grid;gap:6px;border-inline-start:4px solid rgba(0,0,0,.12);align-content:start}
+.dcard.ok{border-inline-start-color:var(--ok)}.dcard.warn{border-inline-start-color:var(--warn)}.dcard.bad{border-inline-start-color:var(--bad)}
+.dcard .dc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.dcard .ringbox{width:54px;height:54px}.dcard .rv b{font-size:13px}.dcard .rv span{display:none}
+.dcard .dc-t{background:none;border:0;padding:0;text-align:start;font:inherit;font-weight:800;font-size:15px;color:inherit;cursor:pointer;line-height:1.45}.dcard .dc-t:hover{color:var(--accent)}.dcard .dc-s{font-size:12.5px;color:rgba(16,15,13,.65);line-height:1.5}
+.dcard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.dcard .kind{font-size:11px;font-weight:700;color:rgba(16,15,13,.5)}.dcard .lm{display:flex;align-items:baseline;gap:10px}.dcard .lm b{font-size:20px}.dcard .lm span{font-size:12.5px;color:rgba(16,15,13,.65)}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.acard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-inline-start:4px solid var(--warn);display:grid;gap:4px}.acard.bad{border-inline-start-color:var(--bad)}.acard .lt{font-weight:700;text-align:start}.acard .ls{font-size:12.5px}.acard .kind{font-size:11px;color:var(--fg-3);font-weight:700}
+.tl{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}.tl .ti{flex:0 0 200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start}.tl .ti .td{font-family:'Roboto','Cairo',sans-serif;font-weight:700;font-size:12.5px;color:var(--fg-2)}.tl .ti.bad .td{color:var(--bad)}.tl .ti.warn .td{color:var(--warn)}.tl .ti .lt{text-align:start;font-weight:600;font-size:13px;line-height:1.4}.tl .ti .kind{font-size:11px;color:var(--fg-3)}
+.fgauge{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}.fgauge>div{flex:1;min-width:0}.fgauge>div>b{font-size:16px}.facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}.facts li{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dashed var(--line);padding:4px 0}.facts li b{font-family:'Roboto','Cairo',sans-serif}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.kv div{background:var(--surface-2);border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:11.5px;color:var(--fg-3)}.kv b{font-size:13.5px;overflow-wrap:anywhere}
+.fnote{margin:12px 0 0;font-size:13.5px;line-height:1.75;color:var(--fg-2)}.sheet-h .eyebrow{margin-bottom:2px}
+.stack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.08);margin-top:2px}.stack i{display:block;height:100%}.stack .s1{background:var(--accent)}.stack .s2{background:#4a4642}
+.vshead{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;font-weight:800;padding:4px 0 8px;border-bottom:1px solid var(--line)}.vshead b:last-child{text-align:end}
+.vsrow{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.vsrow .vl{text-align:center;font-weight:700;font-size:13px;color:var(--fg-2)}.vb{display:flex;align-items:center;gap:8px;min-width:0}.vb.b{flex-direction:row-reverse}.vb i{display:block;height:14px;border-radius:7px;background:var(--surface-2);flex:none;max-width:70%}.vb.hi i{background:var(--fg-3)}.vb.ok i{background:var(--ok)}.vb b{font-size:13px;white-space:nowrap}
+.scards{display:grid;gap:10px}.scard{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;border-inline-start:4px solid var(--line)}.scard.hot{border-inline-start-color:var(--bad)}.scard .st{flex:1;min-width:0}.scard .st b,.scard .st .dc-t{display:block;background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-align:start;cursor:pointer}.scard .st span{font-size:12.5px;color:var(--fg-3)}.scard .kind{font-size:11px;color:var(--fg-3);font-weight:700;flex:none}
+.chip{background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:700;padding:5px 14px;border-radius:99px;color:var(--fg-2)}.chip.on{border-color:var(--accent);color:var(--fg)}.chip b{font-family:'Roboto','Cairo',sans-serif}
+@media (max-width:620px){.vsrow,.vshead{grid-template-columns:1fr}.vsrow .vl{text-align:start}.fgauge{flex-direction:column}}
 .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px}.six .pbox b{font-size:24px}.six .pbox em{font-size:12px}.swot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.swot .pbox>span{font-size:13px}.swot .pbox ul{margin:8px 0 0;padding-inline-start:16px;font-size:13px;line-height:1.7;color:rgba(16,15,13,.8)}.swot .pbox li{margin-bottom:4px}.swot .pbox .pill{vertical-align:middle}.hero.cock{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}.conds li .r{margin-inline-start:auto}.conds li .tick{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);margin-top:6px}
 @media (max-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.swot{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.cock{grid-template-columns:1fr}}@media (max-width:620px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.swot{grid-template-columns:1fr}}
 .conds{list-style:none;margin:0;padding:0;display:grid;gap:10px}.conds li{display:flex;gap:10px;align-items:flex-start}.conds li small{display:block;color:var(--fg-3)}.conds li.ok .tick{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -1339,7 +1356,7 @@ function cockpit(){
   const topC=Object.entries(byClient).sort((a,b)=>b[1]-a[1])[0],share=topC&&rev?topC[1]/rev*100:null;
   const SIG=['signed','billed','paid'],leads=S.pipeline.filter(p=>p.status==='lead'),leadV=bdSum(['lead']);
   const sentN=S.pipeline.filter(p=>['sent','signed','billed','paid'].includes(p.status)).length,signed=bdSum(SIG);
-  const annual=S.pipeline.filter(p=>/سنوي/.test(String(p.type||''))&&SIG.includes(p.status)).length,pipeAll=bdSum(['lead','draft','sent','signed','billed','paid']);
+  const annual=S.pipeline.filter(p=>/سنوي/.test(String(p.ctype||''))&&SIG.includes(p.status)).length,pipeAll=bdSum(['lead','draft','sent','signed','billed','paid']);
   const act=S.staff.filter(x=>x.active!=='no'),contract=act.filter(x=>x.type==='contract').length,perm=act.length-contract;
   const days=S.projects.reduce((s,p)=>s+(Array.isArray(p.team)?p.team.reduce((a,l)=>a+(+l.count||0)*(+l.days||0),0):0),0);
   const al=[];
@@ -1390,6 +1407,7 @@ function areasGrid(C){return C.areas.length?`<div class="areas">${C.areas.map(a=
         <span class="area-f"><span class="trend ${esc(a.trend||'')}">${esc(TREND[a.trend]||'')}</span><span>${a.status&&a.status!=='none'?rel(a.updatedAt):''}</span></span></button>`}).join('')}</div>`:empty('pulse','لا محاور بعد','','areas','إضافة محور')}
 // في الوضع المبسّط تفتح البنود شاشاتها الخمس؛ وفي غرفة القيادة صفحاتها التفصيلية
 const itemBtn=x=>x.col==='projects'&&x.id?`<button class="lt" data-act="open-project" data-id="${esc(x.id)}">${esc(x.t)}</button>`
+  :['pipeline','radar','opps','weak','plans'].includes(x.col)&&x.id?`<button class="lt" data-act="file" data-col="${x.col}" data-id="${esc(x.col==='radar'?(S.radar.find(r=>r.id===x.id)||{}).ref||x.id:x.id)}">${esc(x.t)}</button>`
   :simple()?`<button class="lt" data-act="go" data-v="${x.sv||(['radar','pipeline','opps','weak','plans'].includes(x.col)?'decide':x.col==='tasks'||x.col==='decisions'?'act':'follow')}">${esc(x.t)}</button>`
   :x.col&&x.id?`<button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button>`:`<button class="lt" data-act="go" data-v="${x.v||'status'}">${esc(x.t)}</button>`;
 const alertList=(al,n)=>al.length?`<ul class="list">${al.slice(0,n).map(x=>`<li><span class="kind">${esc(x.k)}</span><span>${itemBtn(x)}<span class="ls ${x.c}">${esc(x.why)}</span></span></li>`).join('')}</ul>`:empty('tick','لا تنبيهات','');
@@ -1450,31 +1468,84 @@ function wkStatus(id,v){const w=S.weak.find(x=>x.id===id);if(!w)return;const k=O
 function pnStatus(id,v){const p=S.plans.find(x=>x.id===id);if(!p)return;const k=Object.keys(PSTAT).find(k=>PSTAT[k][0]===v)||p.status;sRow('plans',id,'الخطط','الخطة',p.title,v,{status:k})}
 const acts=(...b)=>`<span class="acts">${b.map(([act,v,t,cls,extra])=>`<button class="btn xs ${cls||'ghost'}" data-act="${act}" data-v="${v}" ${extra||''}>${t}</button>`).join('')}</span>`;
 
+/* ================= قوة الفرصة: تقييم خبير من بيانات الصف ================= */
+const CORE_KEYS=['الصناعات العسكرية','العسكري','النقل','اللوجستي','البيانات','الذكاء الاصطناعي','سدايا','سار','الموانئ','طيران','البريد','الدفاع'];
+const sLabel=p=>p>=70?['قوية','ok']:p>=50?['متوسطة','warn']:['ضعيفة','bad'];
+const sum=f=>Math.min(100,f.reduce((s,x)=>s+x[1],0));
+function scoreLead(p){const t=s=>String(s||''),f=[];const b=t(p.board),r=t(p.rel),fi=t(p.fin),c=t(p.ctype),q=t(p.quarter);
+  f.push(/أولوية أ/.test(b)?['قرار المجلس: أولوية أ',30]:/أولوية ب/.test(b)?['قرار المجلس: أولوية ب',20]:b?['قرار المجلس: مسجّل',10]:['قرار المجلس: لم يُسجّل',0]);
+  f.push(/^مقبول/.test(r)?['العلاقات: مقبول',20]:r?['العلاقات: بتحفظ',10]:['العلاقات: بلا مراجعة',0]);
+  f.push(/^مقبول/.test(fi)?['المالية: مقبول',20]:/^تعديل/.test(fi)?['المالية: تعديل مطلوب',12]:fi?['المالية: بتحفظ',8]:['المالية: بلا مراجعة',0]);
+  f.push(/سنوي/.test(c)?['عقد سنوي: أولوية الخطة',15]:/كبير/.test(c)?['مشروع كبير',10]:/شراء/.test(c)?['شراء مباشر: مسار سريع',8]:['عقد متوسط',5]);
+  const prior=/عميل سابق/.test(t(p.notes)+r)||S.projects.some(x=>x.client&&t(p.agency).includes(x.client));f.push(prior?['عميل سابق',10]:['عميل جديد',3]);
+  f.push(q==='2027-Q1'?['قريب: الربع الأول',5]:q==='2027-Q2'?['الربع الثاني',4]:q?['لاحق في السنة',2]:['بلا ربع',0]);
+  const pct=sum(f);return {pct,f,l:sLabel(pct),k:'قوة الفرصة'}}
+function scoreRadar(r){const t=s=>String(s||''),f=[],n=dTo(r.due);
+  f.push(r.cls==='plan'?['داخل الخطة',30]:r.cls==='decide'?['للقرار',15]:['خارج الخطة',0]);
+  f.push(n==null?['بلا موعد',5]:n>=7?['وقت كافٍ للإعداد',20]:n>=3?['وقت ضيق',10]:['يُغلق خلال يومين',3]);
+  f.push(/سن|شهر|12|24|36/.test(t(r.dur))&&!/أيام/.test(t(r.dur))?['مدة عقد طويلة',15]:['مدة قصيرة',6]);
+  f.push(CORE_KEYS.some(k=>(t(r.agency)+t(r.sector)+t(r.title)).includes(k))?['قطاع أساسي في الخطة',15]:['قطاع تدريجي',7]);
+  f.push(/مطلوب/.test(t(r.guar))?['ضمان ابتدائي مطلوب',4]:['بلا ضمان',10]);
+  f.push(r.fee!=null&&r.fee<=1000?['كراسة ميسّرة',10]:r.fee!=null?['كراسة مكلفة',5]:['الكراسة غير معروفة',5]);
+  const pct=sum(f);return {pct,f,l:sLabel(pct),k:'قوة الفرصة'}}
+function scoreOpp(o){const i=+o.impact||3,e=+o.effort||3,v=votesOf(o.id).length;const f=[['الأثر '+i+' من 5',i*12],['الجهد '+e+' من 5',(6-e)*6],[v?v+' مؤيد':'بلا مؤيدين',Math.min(10,v*5)]];const pct=sum(f);return {pct,f,l:sLabel(pct),k:'قوة المقترح'}}
+function scoreWeak(w){const s=SEV[w.severity]||SEV.mid,pct=s[2]*25;return {pct,f:[['الخطورة: '+s[0],pct],[w.fix?'خطة معالجة جاهزة':'بلا خطة معالجة',0]],l:[s[0],s[1]],k:'أولوية المعالجة'}}
+function scorePlan(p){const ms=Array.isArray(p.ms)?p.ms:[],done=ms.filter(x=>x.done).length,q=p.quarter,cq=curQ();
+  const f=[[q===cq?'في هذا الربع':q&&q<cq?'ربع سابق':'ربع قادم',q===cq?40:q&&q<cq?50:25],[ms.length?done+' من '+ms.length+' معالم':'بلا معالم',ms.length?Math.round(done/ms.length*50):10]];
+  const pct=sum(f);return {pct,f,l:pct>=70?['عاجلة','bad']:pct>=50?['قريبة','warn']:['لاحقاً',''],k:'الإلحاح'}}
+const scoreOf={pipeline:scoreLead,radar:scoreRadar,opps:scoreOpp,weak:scoreWeak,plans:scorePlan};
+
+/* ================= ملف البند: صفحة اعتماد لكل فرصة أو منافسة أو مقترح ================= */
+function openFile(col,id){
+  const M=v=>NFC.format(v)+' ر.س';let h='';
+  const head=(k,t,sub)=>`<div class="sheet-h"><div><div class="eyebrow">${k}</div><h2>${esc(t)}</h2>${sub?`<p class="muted sm" style="margin:4px 0 0">${sub}</p>`:''}</div><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>`;
+  const gauge=sc=>`<div class="fgauge">${ring(sc.pct,sc.l[1],1,sc.k)}<div><b>${sc.l[0]}</b><ul class="facts">${sc.f.map(([t,p])=>`<li><span>${esc(t)}</span><b>${p>0?'+'+p:p}</b></li>`).join('')}</ul></div></div>`;
+  const facts=arr=>`<div class="kv">${arr.filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+  const rev=(t,v)=>v?`<div class="pbox"><span>${t}</span><em>${esc(v)}</em></div>`:'';
+  if(col==='pipeline'){const p=S.pipeline.find(x=>x.id===id);if(!p)return;const sc=scoreLead(p);
+    h=head('ملف الفرصة',p.title,esc(p.agency||''))+`<div class="sheet-b">${gauge(sc)}${facts([['نوع العقد',esc(p.ctype||'')],['القيمة',p.value?M(p.value):''],['الربع',p.quarter?qLabel(p.quarter):''],['المصدر',esc(p.src||'')],['الحالة',(PSTAT2[p.status]||[''])[0]],['المسؤول',esc(pName(p.owner)||'')]])}
+      <div class="three" style="margin-top:12px">${rev('المراجعة المالية',p.fin)}${rev('مراجعة العلاقات',p.rel)}${rev('قرار المجلس',p.board)}</div>${p.notes?`<p class="fnote">${esc(p.notes)}</p>`:''}${p.approval?`<p class="muted sm">${esc(p.approval)}</p>`:''}</div>
+      <div class="sheet-f"><div class="r">${p.status==='lead'?`<button class="btn primary" data-act="pl-status" data-v="مسودة" data-id="${esc(p.id)}">نتقدم</button><button class="btn ghost" data-act="pl-status" data-v="مستبعد" data-id="${esc(p.id)}">مستبعد</button>`:''}${API?`<button class="btn ghost" data-act="pl-edit" data-id="${esc(p.id)}">تعديل</button>`:''}</div></div>`}
+  else if(col==='radar'){const r=S.radar.find(x=>x.ref===id||x.id===id);if(!r)return;const sc=scoreRadar(r);
+    h=head('ملف المنافسة',r.title,esc(r.agency||''))+`<div class="sheet-b">${gauge(sc)}${facts([['النوع',esc(r.type||'')],['القطاع',esc(r.sector||'')],['التصنيف',(RCLS[r.cls]||[''])[0]],['آخر موعد',esc(dueTxt(r))],['مدة العقد',esc(r.dur||'')],['الكراسة',r.fee!=null?NF.format(r.fee)+' ر.س':''],['الضمان الابتدائي',esc(r.guar||'')],['طريقة التقديم',esc(r.method||'')],['الرقم المرجعي',esc(r.ref||'')],['المصدر',esc(r.src||'')]])}${r.read?`<p class="fnote">${esc(r.read)}</p>`:''}${r.decision?`<p class="muted sm">${esc(r.decision)}</p>`:''}</div>
+      <div class="sheet-f"><div class="r">${bdOpen(r)?`<button class="btn primary" data-act="rd-status" data-v="نتقدم" data-ref="${esc(r.ref)}">نتقدم</button><button class="btn ghost" data-act="rd-status" data-v="قيد الدراسة" data-ref="${esc(r.ref)}">قيد الدراسة</button><button class="btn ghost" data-act="rd-status" data-v="مستبعد" data-ref="${esc(r.ref)}">مستبعد</button>`:''}${r.link?`<a class="btn ghost" href="${esc(r.link)}" target="_blank" rel="noopener">${ic('link')}اعتماد</a>`:''}</div></div>`}
+  else if(col==='opps'){const o=S.opps.find(x=>x.id===id);if(!o)return;const sc=scoreOpp(o);
+    h=head('ملف المقترح',o.title,esc(o.category||''))+`<div class="sheet-b">${gauge(sc)}${o.desc?`<p class="fnote">${esc(o.desc)}</p>`:''}${facts([['الحالة',(OSTAT[o.status]||[''])[0]],['المتبنّي',esc(pName(o.owner)||'')]])}</div>
+      <div class="sheet-f"><div class="r">${o.status!=='approved'&&o.status!=='doing'?`<button class="btn primary" data-act="op-status" data-v="معتمدة" data-id="${esc(o.id)}">اعتماد</button>`:''}${o.status!=='parked'?`<button class="btn ghost" data-act="op-status" data-v="مؤجلة" data-id="${esc(o.id)}">تأجيل</button>`:''}</div></div>`}
+  else if(col==='weak'){const w=S.weak.find(x=>x.id===id);if(!w)return;const sc=scoreWeak(w),risk=/^خطر/.test(w.title||''),ar=S.areas.find(a=>a.id===w.area);
+    h=head(risk?'ملف الخطر':'ملف نقطة الضعف',String(w.title).replace(/^خطر:\s*/,''),esc(ar?ar.name:''))+`<div class="sheet-b">${gauge(sc)}${facts([['الحالة',(WSTAT[w.status]||[''])[0]],['المسؤول',esc(pName(w.owner)||'')]])}
+      <div class="three" style="margin-top:12px">${rev('السبب الجذري',w.cause)}${rev('خطة المعالجة',w.fix)}</div></div>
+      <div class="sheet-f"><div class="r">${w.status==='open'?`<button class="btn primary" data-act="wk-status" data-v="قيد المعالجة" data-id="${esc(w.id)}">ابدأ المعالجة</button>`:''}${w.status!=='closed'?`<button class="btn ghost" data-act="wk-status" data-v="تمت المعالجة" data-id="${esc(w.id)}">تمت</button>`:''}</div></div>`}
+  else if(col==='plans'){const p=S.plans.find(x=>x.id===id);if(!p)return;const sc=scorePlan(p);
+    h=head('ملف الخطة',p.title,esc(p.goal||''))+`<div class="sheet-b">${gauge(sc)}${facts([['الربع',p.quarter?qLabel(p.quarter):''],['الحالة',(PSTAT[p.status]||[''])[0]],['المسؤول',esc(pName(p.owner)||'')]])}</div>
+      <div class="sheet-f"><div class="r">${p.status==='planned'?`<button class="btn primary" data-act="pn-status" data-v="قيد التنفيذ" data-id="${esc(p.id)}">اعتماد وبدء</button>`:p.status==='doing'?`<button class="btn primary" data-act="pn-status" data-v="مكتمل" data-id="${esc(p.id)}">تم</button>`:''}${p.status!=='hold'&&p.status!=='done'?`<button class="btn ghost" data-act="pn-status" data-v="متوقف" data-id="${esc(p.id)}">إيقاف</button>`:''}</div></div>`}
+  if(h)openModal(h,true)}
+const dcard=(kind,sc,title,sub,btns,col,id,extra)=>`<div class="dcard ${sc.l[1]}"><div class="dc-top"><span class="kind">${kind}</span>${ring(sc.pct,sc.l[1],0,'')}</div><button class="dc-t" data-act="file" data-col="${col}" data-id="${esc(id)}">${esc(title)}</button>${sub?`<span class="dc-s">${sub}</span>`:''}${extra||''}<div class="acts">${btns}</div></div>`;
+
 VIEWS.follow=function(){
   const C=cockpit(),hr=new Date().getHours(),nm=ME&&ME.name?ME.name.split(' ')[0]:'',h=health();
+  const acard=x=>`<div class="acard ${x.c}"><span class="kind">${esc(x.k)}</span>${itemBtn(x)}<span class="ls ${x.c}">${esc(x.why)}</span></div>`;
+  const tl=C.up.slice(0,8).map(x=>{const di=dueInfo(x.d);return `<div class="ti ${di.c}"><span class="td">${esc(pd(x.d)?pd(x.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'')} · ${esc(di.t)}</span>${itemBtn(x)}<span class="kind">${esc(x.k)}</span></div>`}).join('');
   return `
   <section class="hero cock">
-    <div class="hero-main"><div class="eyebrow">${esc(todayEn())}</div><h1>${hr<12?'صباح الخير':'مساء الخير'}${nm?'، '+esc(nm):''}</h1></div>
+    <div class="hero-main"><div class="eyebrow">${esc(todayEn())}</div><h1>${hr<12?'صباح الخير':'مساء الخير'}${nm?'، '+esc(nm):''}</h1>${C.nDec?`<p style="margin:12px 0 0">${sGo('decide',C.nDec+' قراراً بانتظارك','primary')}</p>`:''}</div>
     <div class="health">${ring(h.score,scoreCls(h.score),1,'مؤشر الصحة')}<div class="health-t"><strong>${esc(h.label)}</strong><span>${h.rated} من ${h.total} محاور</span></div></div>
   </section>
   ${sixBoxes(C)}
-  <div class="grid">
-    <section class="panel s7"><h3>${ic('alert')}تنبيهات<small>${C.al.length}</small></h3>${alertList(C.al,6)}
-      ${C.nDec?`<p style="margin:12px 0 0">${sGo('decide',C.nDec+' قراراً بانتظارك','primary')}</p>`:''}</section>
-    <section class="panel s5"><h3>${ic('cal')}مواعيد</h3>${upList(C.up,6)}</section>
-    <section class="panel s12"><h3>${ic('pulse')}المؤشرات</h3>${areasGrid(C)}</section>
-  </div>`;
+  <section class="panel s12"><h3>${ic('alert')}تنبيهات<small>${C.al.length}</small></h3>${C.al.length?`<div class="acards">${C.al.slice(0,8).map(acard).join('')}</div>`:empty('tick','لا تنبيهات','')}</section>
+  <section class="panel s12" style="margin-top:16px"><h3>${ic('cal')}مواعيد<small>${C.up.length}</small></h3>${tl?`<div class="tl">${tl}</div>`:empty('cal','لا مواعيد قادمة','')}</section>
+  <section class="panel s12" style="margin-top:16px"><h3>${ic('pulse')}المؤشرات</h3>${areasGrid(C)}</section>`;
 };
 
 VIEWS.analyze=function(){
   const C=cockpit(),{M,pc,P}=C;
-  const cards=C.F.slice().sort((a,b)=>(b.f.value||0)-(a.f.value||0)).map(({p,f})=>{const hp=projHealth(p);const days=Array.isArray(p.team)?p.team.reduce((a,l)=>a+(+l.count||0)*(+l.days||0),0):0;
-    return `<div class="pbox lead ${f.pct==null?'':f.pct<P.margin?'bad':'ok'}"><div class="lh"><span>${esc(p.client||'')}${p.sector?' · '+esc(p.sector):''}</span>${pill(hp[0],hp[1])}</div><b>${esc(p.title)}</b>
+  const cards=C.F.slice().sort((a,b)=>(b.f.value||0)-(a.f.value||0)).map(({p,f})=>{const hp=projHealth(p);const days=Array.isArray(p.team)?p.team.reduce((a,l)=>a+(+l.count||0)*(+l.days||0),0):0;const t=f.total||1,staff=f.contract+f.perm;
+    return `<div class="dcard ${f.pct==null?'':f.pct<P.margin?'bad':'ok'}"><div class="dc-top"><span class="kind">${esc(p.client||'')}${p.sector?' · '+esc(p.sector):''} ${pill(hp[0],hp[1])}</span>${f.pct==null?'':ring(f.pct,f.pct<P.margin?'bad':'ok',0,'')}</div>
+      <button class="dc-t" data-act="open-project" data-id="${esc(p.id)}">${esc(p.title)}</button>
       <div class="lm"><b>${f.value?M(f.value):'بلا قيمة عقد'}</b><span>مصروفات ${M(f.total)}</span></div>
-      <em>${f.pct==null?'الهامش غير محسوب':'هامش '+pc(f.pct)+' · '+M(f.margin)}</em>
-      <em>${f.heads} فرداً · ${days} يوم عمل${days?' · '+M(f.total/days)+' لليوم':''}</em>
-      <div class="acts" style="margin-top:8px"><button class="btn xs primary" data-act="open-project" data-id="${esc(p.id)}">التفاصيل</button>${f.value?`<button class="btn xs ghost" data-act="cmp" data-id="${esc(p.id)}">قارن</button>`:''}</div></div>`}).join('');
-  const costRows=C.F.filter(x=>x.f.total>0).map(({p,f})=>{const t=f.total||1;return `<div class="hrow"><span class="hl">${esc(p.title)}<small>طاقم ${M(f.contract+f.perm)} · مصاريف ${M(f.ops)}</small></span><span class="hb"><i style="width:${(f.contract+f.perm)/t*100}%"></i></span><span class="num">${pc((f.contract+f.perm)/t*100)}</span></div>`}).join('');
+      <div class="stack" title="طاقم / مصاريف"><i class="s1" style="width:${(staff/t*100).toFixed(0)}%"></i><i class="s2" style="width:${(f.ops/t*100).toFixed(0)}%"></i></div>
+      <span class="dc-s">${f.pct==null?'الهامش غير محسوب':'هامش '+M(f.margin)} · ${f.heads} فرداً · ${days} يوم${days?' · '+M(f.total/days)+' لليوم':''}</span>
+      <div class="acts"><button class="btn xs primary" data-act="open-project" data-id="${esc(p.id)}">التفاصيل</button>${f.value?`<button class="btn xs ghost" data-act="cmp" data-id="${esc(p.id)}">قارن</button>`:''}</div></div>`}).join('');
   return `
   <section class="three">
     ${pbox('قيمة العقود (ريال)',C.rev?NFC.format(C.rev):'—',C.priced.length+' مشاريع مسعّرة')}
@@ -1482,9 +1553,9 @@ VIEWS.analyze=function(){
     ${pbox('الهامش المرجح',C.mPct==null?'—':pc(C.mPct),'القاعدة '+P.margin+'%',C.mPct==null?'':C.mPct<P.margin?'bad':'ok')}
   </section>
   <section class="panel s12" style="margin-top:16px"><h3>${ic('brief')}المشاريع<small>${S.projects.length}</small></h3>
-    ${cards?`<div class="leads" style="margin-top:0">${cards}</div>`:empty('brief','لا مشاريع بعد','','projects','إضافة مشروع')}
-  </section>
-  ${costRows?`<section class="panel s12" style="margin-top:16px"><h3>${ic('coins')}الطاقم من المصروفات</h3><div class="hbars">${costRows}</div></section>`:''}`;
+    ${cards?`<div class="dcards">${cards}</div>`:empty('brief','لا مشاريع بعد','','projects','إضافة مشروع')}
+    <div class="keys"><span><i style="background:var(--accent)"></i>طاقم</span><span><i style="background:#4a4642"></i>مصاريف تشغيلية</span></div>
+  </section>`;
 };
 
 VIEWS.compare=function(){
@@ -1492,47 +1563,52 @@ VIEWS.compare=function(){
   const pr=ps.filter(p=>fin(p).value>0);
   const a=ps.find(p=>p.id===UI.cmpA)||pr[0]||ps[0],b=ps.find(p=>p.id===UI.cmpB&&p.id!==(a&&a.id))||pr.find(p=>p!==a)||ps.find(p=>p!==a);
   const opts=ps.map(p=>[p.id,p.title]);
-  const row=(l,fa,fb,fmt,better)=>{const va=fa,vb=fb;const cls=v=>better&&va!=null&&vb!=null&&va!==vb?(better(va,vb)===v?'ok':''):'';return `<tr><th>${l}</th><td class="${cls(va)}">${va==null?'—':fmt(va)}</td><td class="${cls(vb)}">${vb==null?'—':fmt(vb)}</td></tr>`};
-  const tbl=a&&b?(()=>{const fa=fin(a),fb=fin(b),da=(a.team||[]).reduce((s,l)=>s+(+l.count||0)*(+l.days||0),0),db=(b.team||[]).reduce((s,l)=>s+(+l.count||0)*(+l.days||0),0);const hi=(x,y)=>x>y?x:y,lo=(x,y)=>x<y?x:y;
-    return `<div class="ptw"><table><thead><tr><th></th><th>${esc(a.title)}</th><th>${esc(b.title)}</th></tr></thead><tbody>
-      ${row('الجهة',a.client||'—',b.client||'—',esc)}${row('القطاع',a.sector||'—',b.sector||'—',esc)}${row('الحالة',projHealth(a)[0],projHealth(b)[0],esc)}
-      ${row('قيمة العقد',fa.value||null,fb.value||null,M,hi)}${row('المصروفات',fa.total,fb.total,M,lo)}${row('الهامش',fa.margin,fb.margin,M,hi)}${row('نسبة الهامش',fa.pct,fb.pct,pc,hi)}
-      ${row('الأفراد',fa.heads,fb.heads,String)}${row('أيام العمل',da,db,String)}${row('تكلفة اليوم',da?fa.total/da:null,db?fb.total/db:null,M,lo)}${row('مصاريف تشغيلية',fa.ops,fb.ops,M,lo)}
-    </tbody></table></div>`})():empty('layers','أضف مشروعين للمقارنة','');
+  let body='';
+  if(a&&b){const fa=fin(a),fb=fin(b),da=(a.team||[]).reduce((s,l)=>s+(+l.count||0)*(+l.days||0),0),db=(b.team||[]).reduce((s,l)=>s+(+l.count||0)*(+l.days||0),0);
+    const rows=[['قيمة العقد',fa.value,fb.value,M,'hi'],['المصروفات',fa.total,fb.total,M,'lo'],['الهامش',fa.margin,fb.margin,M,'hi'],['نسبة الهامش',fa.pct,fb.pct,pc,'hi'],['الأفراد',fa.heads,fb.heads,String,''],['أيام العمل',da,db,String,''],['تكلفة اليوم',da?fa.total/da:null,db?fb.total/db:null,M,'lo'],['مصاريف تشغيلية',fa.ops,fb.ops,M,'lo']];
+    const vb=(v,o,side,mode)=>{const mx=Math.max(Math.abs(v||0),Math.abs(o||0))||1;const w=v==null?0:Math.abs(v)/mx*100;const win=mode&&v!=null&&o!=null&&v!==o&&(mode==='hi'?v>o:v<o);return `<div class="vb ${side} ${win?'ok':'hi'}"><i style="width:${w.toFixed(0)}%"></i><b>${v==null?'—':(typeof v==='number'?rows.find(r=>r[0])&&fmtCell(v):v)}</b></div>`;};
+    let fmtCell=v=>v;
+    body=`<div class="vshead"><b>${esc(a.title)}</b><span></span><b>${esc(b.title)}</b></div>`+rows.map(([l,x,y,fmt,mode])=>{fmtCell=fmt;return `<div class="vsrow">${vb(x,y,'a',mode)}<div class="vl">${l}</div>${vb(y,x,'b',mode)}</div>`}).join('');
+    body+=`<div class="kv" style="margin-top:12px"><div><span>الجهة</span><b>${esc(a.client||'—')} · ${esc(b.client||'—')}</b></div><div><span>القطاع</span><b>${esc(a.sector||'—')} · ${esc(b.sector||'—')}</b></div><div><span>الحالة</span><b>${projHealth(a)[0]} · ${projHealth(b)[0]}</b></div></div>`}
   const rates={};S.staff.filter(x=>x.type==='contract'&&x.active!=='no'&&+x.dayRate>0).forEach(x=>{(rates[x.title||'—']=rates[x.title||'—']||[]).push(+x.dayRate)});
-  const rrows=Object.entries(rates).sort((x,y)=>y[1].length-x[1].length).map(([t,v])=>`<tr><th>${esc(t)}</th><td>${v.length}</td><td>${NF.format(Math.round(v.reduce((s,x)=>s+x,0)/v.length))}</td><td>${NF.format(Math.min(...v))}</td><td>${NF.format(Math.max(...v))}</td></tr>`).join('');
+  const rr=Object.entries(rates).sort((x,y)=>y[1].length-x[1].length),rmax=Math.max(1,...rr.map(([,v])=>Math.max(...v)));
+  const rrows=rr.map(([t,v])=>{const avg=v.reduce((s,x)=>s+x,0)/v.length;return `<div class="hrow"><span class="hl">${esc(t)}<small>${v.length} · ${NF.format(Math.min(...v))} إلى ${NF.format(Math.max(...v))}</small></span><span class="hb"><i style="width:${(avg/rmax*100).toFixed(0)}%"></i></span><span class="num">${NF.format(Math.round(avg))}</span></div>`}).join('');
   return `
   <section class="panel s12"><h3>${ic('layers')}مشروع مقابل مشروع</h3>
     <div class="chips" style="gap:10px">${selF('cmpA','المشروع الأول',opts,a?a.title:'المشروع الأول')}${selF('cmpB','المشروع الثاني',opts,b?b.title:'المشروع الثاني')}</div>
-    ${tbl}
+    ${body||empty('layers','أضف مشروعين للمقارنة','')}
   </section>
   <section class="panel s12" style="margin-top:16px"><h3>${ic('flag')}الخطة مقابل الواقع</h3>${vsBars(C)}</section>
-  ${rrows?`<section class="panel s12" style="margin-top:16px"><h3>${ic('coins')}أجر اليوم حسب الدور<small>ريال</small></h3><div class="ptw"><table><thead><tr><th>الدور</th><th>العدد</th><th>المتوسط</th><th>الأدنى</th><th>الأعلى</th></tr></thead><tbody>${rrows}</tbody></table></div></section>`:''}`;
+  ${rrows?`<section class="panel s12" style="margin-top:16px"><h3>${ic('coins')}أجر اليوم حسب الدور<small>ريال · المتوسط</small></h3><div class="hbars">${rrows}</div></section>`:''}`;
 };
 
 VIEWS.decide=function(){
-  const C=cockpit(),{M,pc}=C;
-  const g=(title,n,items)=>n?`<section class="panel s12 inbox-g"><h3>${ic('gavel')}${title}<small>${n}</small></h3><ul class="list">${items}</ul></section>`:'';
-  const leads=C.leads.map(p=>`<li><span class="kind">فرصة</span><span><b>${esc(p.title)}</b><span class="ls">${esc(p.agency||'')}${p.value?' · '+M(p.value):''}${p.quarter?' · '+qLabel(p.quarter):''}</span></span>${acts(['pl-status','مسودة','نتقدم','primary',`data-id="${esc(p.id)}"`],['pl-status','مستبعد','مستبعد','',`data-id="${esc(p.id)}"`])}</li>`).join('');
-  const opps=C.sugg.map(o=>`<li><span class="kind">مقترح</span><span><b>${esc(o.title)}</b><span class="ls">أثر ${o.impact||3} · جهد ${o.effort||3}${o.desc?' · '+esc(o.desc):''}</span></span>${acts(['op-status','معتمدة','اعتماد','primary',`data-id="${esc(o.id)}"`],['op-status','مؤجلة','تأجيل','',`data-id="${esc(o.id)}"`])}</li>`).join('');
-  const rd=C.rdDecide.map(r=>`<li><span class="kind">${esc((RCLS[r.cls]||RCLS.decide)[0])}</span><span><b>${esc(r.agency)}</b><span class="ls">${esc(r.title)} · ${esc(dueTxt(r))}</span></span>${acts(['rd-status','نتقدم','نتقدم','primary',`data-ref="${esc(r.ref)}"`],['rd-status','مستبعد','مستبعد','',`data-ref="${esc(r.ref)}"`])}</li>`).join('');
-  const wk=C.wk.map(w=>`<li><span class="kind">${/^خطر/.test(w.title)?'خطر':'ضعف'}</span><span><b>${esc(String(w.title).replace(/^خطر:\s*/,''))}</b> ${pill(C.sev(w)[0],C.sev(w)[1])}<span class="ls">${esc(w.fix||'')}</span></span>${w.status==='open'?acts(['wk-status','قيد المعالجة','ابدأ المعالجة','primary',`data-id="${esc(w.id)}"`],['wk-status','تمت المعالجة','تمت','',`data-id="${esc(w.id)}"`]):acts(['wk-status','تمت المعالجة','تمت','primary',`data-id="${esc(w.id)}"`])}</li>`).join('');
-  const pl=S.plans.filter(p=>p.status==='planned').map(p=>`<li><span class="kind">خطة</span><span><b>${esc(p.title)}</b><span class="ls">${esc(p.goal||'')}${p.quarter?' · '+qLabel(p.quarter):''}</span></span>${acts(['pn-status','قيد التنفيذ','اعتماد','primary',`data-id="${esc(p.id)}"`],['pn-status','متوقف','إيقاف','',`data-id="${esc(p.id)}"`])}</li>`).join('');
-  const total=C.leads.length+C.sugg.length+C.rdDecide.length+C.wk.length+S.plans.filter(p=>p.status==='planned').length;
+  const C=cockpit(),{M}=C,F=UI.dFilter||'all';
+  const groups=[
+    ['leads','خط العروض',C.leads.map(p=>({sc:scoreLead(p),h:dcard('فرصة · '+esc(p.ctype||''),scoreLead(p),p.title,esc(p.agency||'')+(p.value?' · '+M(p.value):'')+(p.quarter?' · '+qLabel(p.quarter):''),acts(['pl-status','مسودة','نتقدم','primary',`data-id="${esc(p.id)}"`],['pl-status','مستبعد','مستبعد','',`data-id="${esc(p.id)}"`]),'pipeline',p.id)}))],
+    ['radar','منافسات',C.rdDecide.map(r=>({sc:scoreRadar(r),h:dcard((RCLS[r.cls]||RCLS.decide)[0],scoreRadar(r),r.title,esc(r.agency)+' · '+esc(dueTxt(r)),acts(['rd-status','نتقدم','نتقدم','primary',`data-ref="${esc(r.ref)}"`],['rd-status','مستبعد','مستبعد','',`data-ref="${esc(r.ref)}"`]),'radar',r.ref)}))],
+    ['opps','مقترحات',C.sugg.map(o=>({sc:scoreOpp(o),h:dcard('مقترح · '+esc(o.category||''),scoreOpp(o),o.title,'أثر '+(o.impact||3)+' · جهد '+(o.effort||3),acts(['op-status','معتمدة','اعتماد','primary',`data-id="${esc(o.id)}"`],['op-status','مؤجلة','تأجيل','',`data-id="${esc(o.id)}"`]),'opps',o.id)}))],
+    ['weak','ضعف ومخاطر',C.wk.map(w=>({sc:scoreWeak(w),h:dcard(/^خطر/.test(w.title)?'خطر':'ضعف',scoreWeak(w),String(w.title).replace(/^خطر:\s*/,''),esc(w.fix||''),w.status==='open'?acts(['wk-status','قيد المعالجة','ابدأ المعالجة','primary',`data-id="${esc(w.id)}"`],['wk-status','تمت المعالجة','تمت','',`data-id="${esc(w.id)}"`]):acts(['wk-status','تمت المعالجة','تمت','primary',`data-id="${esc(w.id)}"`]),'weak',w.id)}))],
+    ['plans','خطط',S.plans.filter(p=>p.status==='planned').map(p=>({sc:scorePlan(p),h:dcard('خطة'+(p.quarter?' · '+qLabel(p.quarter):''),scorePlan(p),p.title,esc(p.goal||''),acts(['pn-status','قيد التنفيذ','اعتماد','primary',`data-id="${esc(p.id)}"`],['pn-status','متوقف','إيقاف','',`data-id="${esc(p.id)}"`]),'plans',p.id)}))]];
+  const total=groups.reduce((s,g)=>s+g[2].length,0);
+  const chips=`<div class="chips">${[['all','الكل',total]].concat(groups.map(g=>[g[0],g[1],g[2].length])).map(([k,t,n])=>`<button class="chip ${F===k?'on':''}" data-act="dflt" data-v="${k}">${t} <b>${n}</b></button>`).join('')}</div>`;
+  const shown=groups.filter(g=>F==='all'||g[0]===F);
+  const strong=groups.flatMap(g=>g[2]).filter(x=>x.sc.pct>=70).length;
   return `
   <section class="three">
     ${pbox('بانتظار قرارك',total,'')}
-    ${pbox('فرص وعروض',C.leads.length+C.rdDecide.length,C.leadV?M(C.leadV):'')}
-    ${pbox('مقترحات ونقاط ضعف',C.sugg.length+C.wk.length,'')}
+    ${pbox('فرص قوية',strong,'قوة 70% فأكثر','ok')}
+    ${pbox('قيمة الفرص (ريال)',C.leadV?NFC.format(C.leadV):'—',C.leads.length+' فرصة')}
   </section>
   <div style="height:16px"></div>
-  ${total?g('خط العروض',C.leads.length,leads)+g('منافسات',C.rdDecide.length,rd)+g('مقترحات التطوير',C.sugg.length,opps)+g('الضعف والمخاطر',C.wk.length,wk)+g('الخطط',S.plans.filter(p=>p.status==='planned').length,pl):empty('tick','لا شيء بانتظارك','')}`;
+  ${chips}
+  ${total?shown.map(g=>g[2].length?`<section class="panel s12 inbox-g"><h3>${ic('gavel')}${g[1]}<small>${g[2].length}</small></h3><div class="dcards">${g[2].slice().sort((x,y)=>y.sc.pct-x.sc.pct).map(x=>x.h).join('')}</div></section>`:'').join(''):empty('tick','لا شيء بانتظارك','')}`;
 };
 
 VIEWS.act=function(){
-  const C=cockpit(),{M}=C,top=C.al[0];
+  const C=cockpit(),top=C.al[0];
   const steps=[];
-  S.plans.filter(p=>p.status==='doing'||p.status==='planned').forEach(p=>steps.push({k:p.status==='doing'?'جارية':'خطة',t:p.title,s:(p.goal||'')+(p.quarter?' · '+qLabel(p.quarter):''),w:p.status==='doing'?2:1,
+  S.plans.filter(p=>p.status==='doing'||p.status==='planned').forEach(p=>steps.push({k:p.status==='doing'?'جارية':'خطة',t:p.title,s:(p.goal||'')+(p.quarter?' · '+qLabel(p.quarter):''),w:p.status==='doing'?2:1,col:'plans',id:p.id,
     a:p.status==='doing'?acts(['pn-status','مكتمل','تم','primary',`data-id="${esc(p.id)}"`]):acts(['pn-status','قيد التنفيذ','بدأنا','primary',`data-id="${esc(p.id)}"`])}));
   BD_DEADLINES.forEach(d=>{const n=dTo(d.d);if(n==null||n<0||n>180)return;steps.push({k:'موعد',t:d.t,s:(n===0?'اليوم':'بعد '+nDays(n))+' · '+pd(d.d).toLocaleDateString('en-GB'),w:n<=14?3:0,a:''})});
   S.tasks.filter(t=>!isDone(t)).forEach(t=>steps.push({k:'مهمة',t:t.title,s:t.due?dueInfo(t.due).t:'',w:isOver(t)?3:1,a:`<button class="btn xs ghost" data-act="edit" data-col="tasks" data-id="${esc(t.id)}">افتح</button>`}));
@@ -1541,7 +1617,7 @@ VIEWS.act=function(){
   return `
   ${top?`<section class="pbox t" style="margin-bottom:16px"><span>خطوة اليوم</span><b class="pnum" style="font-size:26px">${esc(top.t)}</b><em>${esc(top.why)} · ${itemBtn(Object.assign({},top,{t:'افتح'}))}</em></section>`:''}
   <section class="panel s12"><h3>${ic('flag')}الخطوات<small>${steps.length}</small></h3>
-    ${steps.length?`<ul class="list">${steps.map(s=>`<li><span class="kind">${esc(s.k)}</span><span><b>${esc(s.t)}</b>${s.s?`<span class="ls">${esc(s.s)}</span>`:''}</span>${s.a}</li>`).join('')}</ul>`:empty('tick','لا خطوات معلّقة','')}
+    ${steps.length?`<div class="scards">${steps.map(s=>`<div class="scard ${s.w>=3?'hot':''}"><span class="kind">${esc(s.k)}</span><div class="st">${s.col?`<button class="dc-t" data-act="file" data-col="${s.col}" data-id="${esc(s.id)}">${esc(s.t)}</button>`:`<b>${esc(s.t)}</b>`}${s.s?`<span>${esc(s.s)}</span>`:''}</div>${s.a}</div>`).join('')}</div>`:empty('tick','لا خطوات معلّقة','')}
   </section>
   <section class="panel s12" style="margin-top:16px"><h3>${ic('edit')}ملاحظة أو قرار<small>${API?`<button class="btn xs primary" data-act="compose">${ic('plus')}جديد</button>`:''}</small></h3>
     ${S.notes.length?`<ul class="notes">${S.notes.slice(0,6).map(n=>noteItem(n)).join('')}</ul>`:''}
@@ -2016,6 +2092,8 @@ document.addEventListener('click',async e=>{
     case 'open-project':openProject(id);break;
     case 'cmp':UI.cmpA=id;UI.page='compare';saveUI();try{history.replaceState(null,'','#compare')}catch(_){}render();window.scrollTo({top:0});break;
     case 'wk-status':wkStatus(id,el.dataset.v);break;
+    case 'file':openFile(el.dataset.col,id||el.dataset.ref);break;
+    case 'dflt':UI.dFilter=el.dataset.v;saveUI();render();break;
     case 'pn-status':pnStatus(id,el.dataset.v);break;
     case 'bd-pin-ok':{const nm=($('#bdMe')||{}).value||'';if(!nm){toast('اختر اسمك',1);break}const pi=$('#bdPin');const v=pi?pi.value||'':lsGet('tm-pin');if(!v.trim()){toast('اكتب الرمز',1);break}
       lsSet('tm-pin',v.trim());lsSet('tm-me',nm);lsSet('tm-author',nm);if(!lsGet('tm-read-'+nm))lsSet('tm-read-'+nm,String(Date.now()));closeModal();if(BD_NEXT){const n=BD_NEXT;BD_NEXT=null;bdPost(n.payload,n.onOk)}break}
