@@ -1463,7 +1463,7 @@ const SIMPLE_ONLY=/*SIMPLE_ONLY*/false;let NAV_DEPTH=0;
 function simple(){return SIMPLE_ONLY||(lsGet('tm-mode')||'simple')==='simple'}
 function navTo(page){UI.page=page;saveUI();try{history.pushState({page},'','#'+page);NAV_DEPTH++}catch(_){}render();window.scrollTo({top:0})}
 function goBack(){if(NAV_DEPTH>0){NAV_DEPTH--;history.back();return}navTo(simple()?'follow':'status')}
-const backBtn=()=>simple()?`<button class="btn" data-act="back">← رجوع</button>`:`<button class="btn" data-act="go" data-v="work">← متابعة الأعمال</button>`;
+const backBtn=()=>simple()?`<button class="btn" data-act="back">← رجوع</button>`:`${simple()?`<button class="btn" data-act="back">← رجوع</button>`:`<button class="btn" data-act="go" data-v="work">← متابعة الأعمال</button>`}`;
 function fixPage(){const sp=SPAGES.some(p=>p.k===UI.page),fp=PAGES.some(p=>p.k===UI.page)||UI.page==='project';
   if(simple()&&!sp&&UI.page!=='project')UI.page='follow';if(!simple()&&!fp)UI.page='status'}
 function toggleMode(){if(SIMPLE_ONLY)return;lsSet('tm-mode',simple()?'full':'simple');UI.page=simple()?'follow':'status';saveUI();try{history.replaceState(null,'','#'+UI.page)}catch(_){}render();window.scrollTo({top:0})}
@@ -1691,7 +1691,7 @@ VIEWS.project=function(){
   const trow=t=>{const d=isDone(t),pr=PRIO[t.priority]||PRIO.mid,st=TSTAT[t.status]||TSTAT.todo,dd=dueInfo(t.due,d);
     return `<div class="trow ${d?'is-done':''}"><span class="tick" aria-hidden="true" ${d?'style="background:var(--ok);border-color:var(--ok);color:#fff"':''}>${ic('tick')}</span>
       <div><span class="tt">${esc(t.title)}</span><div class="tmeta">${pill(pr[0],pr[1])}${d?'':pill(st[0],st[1])}${pBadge(t.owner)}</div></div><span class="due ${dd.c}">${esc(dd.t)}</span></div>`};
-  return `<div class="ph" style="padding-bottom:12px"><div><button class="link" data-act="go" data-v="work">← متابعة الأعمال</button>
+  return `<div class="ph" style="padding-bottom:12px"><div>${simple()?`<button class="link" data-act="back">← رجوع</button>`:`<button class="link" data-act="go" data-v="work">← متابعة الأعمال</button>`}
       <h1 style="margin-top:6px">${esc(p.title)} ${demoChip(p)}</h1><p>${esc([p.client,p.sector,p.service].filter(Boolean).join(' · '))}</p></div>
     <div class="ph-act">${pill(h[0],h[1])}${API?`<button class="btn primary" data-act="compose" data-id="${esc(p.id)}">${ic('plus')}ملاحظة أو قرار</button>`:''}</div></div>
   <section class="panel"><ol class="journey">${STAGES.map(([k,t],i)=>`<li class="${i<=si?'has':''} ${i===si?'cur':''}"><span class="jn">${i<si?ic('tick'):i+1}</span><span class="jt">${t}</span></li>`).join('')}</ol></section>
