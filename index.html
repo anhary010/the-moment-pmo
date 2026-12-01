@@ -555,6 +555,8 @@ h4.sub{margin:12px 0 6px;font-size:13.5px;font-weight:700;color:var(--fg-2)}
 @media (max-width:900px){.pgoal{grid-template-columns:repeat(2,minmax(0,1fr))}.pgoal .t{grid-column:1/-1}.pgrid,.three,.pq{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.hrow{grid-template-columns:150px 1fr 80px}}
 @media (max-width:620px){.pgrid,.three,.pq,.keys{grid-template-columns:1fr}.months span{font-size:0}.months span::before{content:attr(data-n);font-size:11px}.strip i span{display:none}.hrow{grid-template-columns:1fr;gap:4px}}
 .qbars{display:grid;gap:10px}.qrow{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center}.qrow .ql{font-weight:600}.qrow .ql small{display:block;font-weight:400;color:var(--fg-3)}.qrow .qv{font-size:12.5px;color:var(--fg-2);white-space:nowrap}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px}.six .pbox b{font-size:24px}.six .pbox em{font-size:12px}.swot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.swot .pbox>span{font-size:13px}.swot .pbox ul{margin:8px 0 0;padding-inline-start:16px;font-size:13px;line-height:1.7;color:rgba(16,15,13,.8)}.swot .pbox li{margin-bottom:4px}.swot .pbox .pill{vertical-align:middle}.hero.cock{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}.conds li .r{margin-inline-start:auto}.conds li .tick{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);margin-top:6px}
+@media (max-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.swot{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.cock{grid-template-columns:1fr}}@media (max-width:620px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.swot{grid-template-columns:1fr}}
 .conds{list-style:none;margin:0;padding:0;display:grid;gap:10px}.conds li{display:flex;gap:10px;align-items:flex-start}.conds li small{display:block;color:var(--fg-3)}.conds li.ok .tick{background:var(--ok);border-color:var(--ok);color:#fff}
 .tbl.radar td{vertical-align:top}.tbl .rt{display:block;font-weight:500;margin-top:2px}.tbl .rr{display:block;margin-top:4px;max-width:420px;line-height:1.5}.tbl .nowrap{white-space:nowrap}
 @media (max-width:620px){.qrow{grid-template-columns:1fr;gap:4px}.qrow .qv{white-space:normal}}
@@ -656,7 +658,7 @@ const ICON={
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
 
 const PAGES=[
- {k:'status',t:'الوضع الراهن',i:'pulse'},
+ {k:'status',t:'غرفة القيادة',i:'pulse'},
  {k:'work',t:'متابعة الأعمال',i:'brief'},
  {k:'people',t:'متابعة الموظفين',i:'users'},
  {k:'team',t:'الفريق والتكاليف',i:'coins'},
@@ -691,6 +693,7 @@ const CCAT=[['opc','عقد تشغيلي'],['equip','تأجير معدات'],['ve
 const WORKDAYS=22;
 /* Business development: the 2027 plan approved by the GM on 25 Nov 2026 (targets in SAR before VAT). */
 const BD={target:4500000,quarters:{'2027-Q1':600000,'2027-Q2':1300000,'2027-Q3':800000,'2027-Q4':1800000},proposals:80,proposalsValue:13500000,review:'2027-03-31',cond1:1350000,cond2:{n:30,v:6000000}};
+const BD_DEADLINES=[{d:'2026-12-20',t:'عرضا العقد السنوي: الهيئة العامة للنقل والصناعات العسكرية'},{d:'2027-01-02',t:'قائمة الشراء المباشر (30 جهة) والتسجيل في اعتماد ومساهمة وجدير'},{d:'2027-02-01',t:'تعيين مدير مشاريع ثانٍ ومسؤول تطوير أعمال'},{d:'2027-03-31',t:'مراجعة الخطة: 1.35 مليون موقّعة و30 عرضاً بـ 6 ملايين'}];
 const RCLS={plan:['داخل الخطة','ok'],decide:['للقرار','warn'],out:['مستبعد','mute']};
 const RSTAT={new:['جديد','info'],study:['قيد الدراسة','warn'],go:['نتقدم','ok'],sent:['قدّمنا','ok'],out:['مستبعد','mute'],missed:['فات','']};
 const PSTAT2={lead:['فرصة','warn'],draft:['مسودة',''],sent:['مقدَّم','info'],signed:['موقَّع','ok'],billed:['مفوتر','ok'],paid:['محصَّل','ok'],lost:['خسرنا','bad'],out:['مستبعد','mute']};
@@ -1319,258 +1322,118 @@ VIEWS.bd=function(){
 };
 VIEWS.status=function(){
   const h=health(),hr=new Date().getHours(),nm=ME&&ME.name?ME.name.split(' ')[0]:'';
-  const ap=activeProjects(),ot=openTasks(),ov=ot.filter(isOver).length;
-  const apVal=ap.reduce((s,p)=>s+(+p.value||0),0);
-  const os=S.opps.filter(o=>o.status==='idea'||o.status==='study').length;
-  const wo=S.weak.filter(w=>w.status!=='closed'),wc=wo.filter(w=>w.severity==='crit'||w.severity==='high').length;
-  const cq=curQ(),pq=S.plans.filter(p=>p.quarter===cq&&p.status!=='done').length;
-  const rdOpen=S.radar.filter(bdOpen).length,rdSoon=S.radar.filter(r=>bdOpen(r)&&dTo(r.due)<=5).length,pipeSigned=bdSum(['signed','billed','paid']);
-  const kpi=(page,icon,label,val,sub,sc)=>`<button class="kpi" data-act="go" data-v="${page}"><span class="k-l">${ic(icon)}${esc(label)}</span><b>${val}</b><span class="k-s ${sc||''}">${esc(sub)}</span></button>`;
-  const areas=S.areas.slice().sort((a,b)=>(a.order||0)-(b.order||0));
-  const ndAll=needsDecision(),nd=ndAll.slice(0,7);
-  // upcoming
-  const up=[];
-  S.tasks.forEach(t=>{if(!isDone(t)&&t.due)up.push({col:'tasks',id:t.id,t:t.title,d:t.due,k:'مهمة'})});
-  S.projects.forEach(p=>{if(p.stage!=='impact'&&p.health!=='done'&&p.due)up.push({col:'projects',id:p.id,t:p.title,d:p.due,k:'تسليم'})});
-  S.decisions.forEach(d=>{if(d.status==='doing'&&d.follow)up.push({col:'decisions',id:d.id,t:d.title,d:d.follow,k:'متابعة قرار'})});
+  const P=bdPlan(),M=v=>NFC.format(v)+' ر.س',pc=v=>Math.round(v)+'%';
+  const pbox=(label,val,em,cls)=>`<div class="pbox ${cls||''}"><span>${label}</span><b class="pnum">${val}</b>${em?`<em>${em}</em>`:''}</div>`;
+  const go=(v,t)=>`<button class="link" data-act="go" data-v="${v}">${t}</button>`;
+  // المال من المشاريع الحقيقية
+  const F=S.projects.map(p=>({p,f:fin(p)}));
+  const priced=F.filter(x=>x.f.value>0),unpriced=F.filter(x=>!x.f.value&&x.f.total>0);
+  const rev=priced.reduce((s,x)=>s+x.f.value,0),pcost=priced.reduce((s,x)=>s+x.f.total,0),cost=F.reduce((s,x)=>s+x.f.total,0);
+  const mPct=rev?(rev-pcost)/rev*100:null,low=priced.filter(x=>x.f.pct!=null&&x.f.pct<P.margin);
+  const byClient={};priced.forEach(x=>{const c=x.p.client||'—';byClient[c]=(byClient[c]||0)+x.f.value});
+  const topC=Object.entries(byClient).sort((a,b)=>b[1]-a[1])[0],share=topC&&rev?topC[1]/rev*100:null;
+  // خط العروض
+  const SIG=['signed','billed','paid'],leads=S.pipeline.filter(p=>p.status==='lead'),leadV=bdSum(['lead']);
+  const sentN=S.pipeline.filter(p=>['sent','signed','billed','paid'].includes(p.status)).length,signed=bdSum(SIG);
+  const annual=S.pipeline.filter(p=>/سنوي/.test(String(p.type||''))&&SIG.includes(p.status)).length,pipeAll=bdSum(['lead','draft','sent','signed','billed','paid']);
+  // الطاقة
+  const act=S.staff.filter(x=>x.active!=='no'),contract=act.filter(x=>x.type==='contract').length,perm=act.length-contract;
+  const days=S.projects.reduce((s,p)=>s+(Array.isArray(p.team)?p.team.reduce((a,l)=>a+(+l.count||0)*(+l.days||0),0):0),0);
+  // التنبيهات: من الأرقام والمواعيد، ثم ما ترصده المنصة تلقائياً
+  const al=[];
+  unpriced.forEach(x=>al.push({c:'bad',k:'عقد',t:x.p.title,why:'مصروفات '+M(x.f.total)+' بلا قيمة عقد',col:'projects',id:x.p.id,w:9}));
+  low.forEach(x=>al.push({c:'bad',k:'هامش',t:x.p.title,why:'هامش '+pc(x.f.pct)+' تحت قاعدة '+P.margin+'%',col:'projects',id:x.p.id,w:8}));
+  if(share!=null&&share>P.share)al.push({c:'warn',k:'تركز',t:topC[0],why:'حصة العميل '+pc(share)+' والسقف '+P.share+'%',v:'work',w:5});
+  BD_DEADLINES.forEach(d=>{const n=dTo(d.d);if(n==null||n<0||n>45)return;al.push({c:n<=7?'bad':'warn',k:'موعد',t:d.t,why:(n===0?'اليوم':'بعد '+nDays(n))+' · '+pd(d.d).toLocaleDateString('en-GB'),v:'bd',w:n<=7?8.5:6})});
+  needsDecision().forEach(x=>{if(x.col!=='radar')al.push(x)});
+  {const rs=S.radar.filter(r=>bdOpen(r)&&dTo(r.due)<=7);if(rs.length){const ip=rs.filter(r=>r.cls==='plan').length,dc=rs.filter(r=>r.cls==='decide').length;al.push({c:ip?'bad':'warn',k:'منافسات',t:rs.length+' منافسة تُغلق خلال أسبوع',why:(ip?ip+' داخل الخطة':'')+(ip&&dc?' · ':'')+(dc?dc+' للقرار':''),v:'bd',w:ip?8.7:6.5})}}
+  al.sort((a,b)=>b.w-a.w);
+  const aBtn=x=>x.col&&x.id?`<button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button>`:`<button class="lt" data-act="go" data-v="${x.v||'status'}">${esc(x.t)}</button>`;
+  // ما ينتظر القرار
+  const sugg=S.opps.filter(o=>o.suggested&&(o.status==='study'||o.status==='idea')).sort((a,b)=>oppScore(b)-oppScore(a));
+  const wk=S.weak.filter(w=>w.status!=='closed'),isRisk=w=>/^خطر/.test(w.title||''),risks=wk.filter(isRisk),weak=wk.filter(w=>!isRisk(w));
+  const sev=w=>(SEV[w.severity]||SEV.mid),bySev=(a,b)=>sev(b)[2]-sev(a)[2];weak.sort(bySev);risks.sort(bySev);
+  const pl=S.plans.filter(p=>p.status!=='done'),rdOpen=S.radar.filter(bdOpen),rdSoon=rdOpen.filter(r=>dTo(r.due)<=7);
+  const dec=[[leads.length,'فرصة في خط العروض بانتظار قرارك',leadV?M(leadV):'','bd'],[sugg.length,'مقترح تطوير من المراجعة','اعتماد أو تأجيل','opps'],
+    [weak.filter(w=>w.severity==='crit'||w.severity==='high').length,'نقطة ضعف عالية بلا معالجة','من '+wk.length+' مفتوحة','weak'],[risks.length,'خطر مرصود','يحتاج مالكاً وموعداً','weak'],
+    [rdOpen.length,'منافسة مفتوحة',rdSoon.length?rdSoon.length+' تُغلق خلال أسبوع':'','bd'],[pl.filter(p=>p.quarter===curQ()).length,'خطة في هذا الربع','من '+pl.length+' خطط','plans']].filter(x=>x[0]);
+  // نقاط القوة تُحسب من الأرقام نفسها
+  const str=[];
+  priced.filter(x=>x.f.pct>=P.margin).forEach(x=>str.push('هامش '+pc(x.f.pct)+' في '+x.p.title));
+  const gov=S.projects.filter(p=>/حكومي|gov/.test(String(p.sector||''))).length;if(gov)str.push(gov+(gov===1?' عميل حكومي مباشر':' عملاء حكوميون مباشرون'));
+  const nClients=new Set(S.projects.map(p=>p.client).filter(Boolean)).size;if(nClients)str.push(nClients+' عملاء حقيقيون بأرقام فعلية');
+  if(contract>=10)str.push('شبكة '+contract+' متعاقداً جاهزة حسب الطلب');
+  if(leadV)str.push('خط فرص '+M(leadV)+' يعادل '+pc(leadV/P.target*100)+' من الهدف');
+  if(S.radar.length)str.push('رادار '+S.radar.length+' منافسة مصنفة حسب الخطة');
+  // الخطة مقابل الواقع
+  const vs=[['موقَّع من هدف 2027',signed,P.target,'الموقَّع '+M(signed||0)+' · الهدف '+M(P.target)],['عروض مقدَّمة',sentN,P.proposals,'المقدَّم '+sentN+' · المطلوب '+P.proposals],
+    ['قيمة خط العروض',pipeAll,P.proposalsValue,'الآن '+M(pipeAll||0)+' · المطلوب '+M(P.proposalsValue)],['عقود سنوية موقَّعة',annual,P.annualMin||2,'الموقَّع '+annual+' · الحد الأدنى '+(P.annualMin||2)],
+    ['الهامش المرجح',mPct==null?0:mPct,P.margin,'المحقق '+(mPct==null?'—':pc(mPct))+' · القاعدة '+P.margin+'%',mPct!=null&&mPct<P.margin],
+    ['حصة أكبر عميل',share==null?0:share,P.share,'الآن '+(share==null?'—':pc(share))+' · السقف '+P.share+'%',share!=null&&share>P.share,1]];
+  // المواعيد الحاكمة
+  const up=BD_DEADLINES.map(d=>({d:d.d,t:d.t,k:'خطة 2027',v:'bd'})).filter(x=>{const n=dTo(x.d);return n!=null&&n>=0&&n<=180});
+  rdOpen.forEach(r=>{const n=dTo(r.due);if(n<=14)up.push({d:r.due,t:r.agency+' · '+r.title,k:'منافسة',v:'bd'})});
+  S.projects.forEach(p=>{if(!projDone(p)&&p.due)up.push({d:p.due,t:p.title,k:'تسليم',col:'projects',id:p.id})});
   up.sort((a,b)=>pd(a.d)-pd(b.d));
-  const done=S.tasks.filter(isDone).length,tp=S.tasks.length?done/S.tasks.length*100:null;
-  const byOwner=S.partners.map(p=>[p.name,S.tasks.filter(t=>t.owner===p.id&&!isDone(t)).length,S.tasks.filter(t=>t.owner===p.id&&isOver(t)).length]).filter(x=>x[1]);
-  const un=ot.filter(t=>!pById(t.owner));if(un.length)byOwner.push(['غير مُسند',un.length,un.filter(isOver).length]);
-  const mx=Math.max(1,...byOwner.map(x=>x[1]));
-  const feed=[];['projects','tasks','opps','weak','plans','decisions','areas','targets','staff'].forEach(c=>S[c].forEach(x=>feed.push({col:c,x})));
-  feed.sort((a,b)=>(b.x.updatedAt||b.x.createdAt||0)-(a.x.updatedAt||a.x.createdAt||0));
-  const stageCount=STAGES.map(([k])=>S.projects.filter(p=>(p.stage||'idea')===k).length);
-
+  const areas=S.areas.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  const col=(title,n,v,items,emptyTxt)=>`<div class="pbox"><span>${title} · ${n}</span>${items.length?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<em>${emptyTxt}</em>`}${n>items.length||v?`<em>${go(v,'عرض الكل')}</em>`:''}</div>`;
   return `
-  <section class="hero">
+  <section class="hero cock">
     <div class="hero-main">
-      <div class="eyebrow">الوضع الراهن · ${esc(todayEn())}</div>
+      <div class="eyebrow">غرفة القيادة · ${esc(todayEn())}</div>
       <h1>${hr<12?'صباح الخير':'مساء الخير'}${nm?'، '+esc(nm):''}</h1>
-      <p class="lead">نبض ذا مومنت اليوم: أين تقف المشاريع، وما الذي يحتاج تدخّل الشركاء.</p>
-      <div class="health">
-        ${ring(h.score,scoreCls(h.score),1,'مؤشر الصحة')}
-        <div class="health-t"><strong>${esc(h.label)}</strong><span>${h.rated} من ${h.total} محاور مُقيَّمة</span>
-        <span class="muted sm">التقييم: مستقر 100 · يحتاج متابعة 60 · حرج 25</span></div>
-      </div>
+      <p class="lead">القرار قبل التفاصيل: أرقام حية من ملف البيانات، ما يحتاج تدخّلك اليوم، وما ينتظر اعتمادك.</p>
     </div>
-    <div class="kpis">
-      ${kpi('work','brief','مشاريع جارية',ap.length,S.projects.filter(isProjLate).length?S.projects.filter(isProjLate).length+' متأخرة عن التسليم':(apVal?'بقيمة '+money(apVal):'من '+S.projects.length+' مشروعاً مسجلاً'),S.projects.filter(isProjLate).length?'bad':'')}
-      ${kpi('tasks','check','مهام مفتوحة',ot.length,ov?ov+' متأخرة عن موعدها':'لا توجد مهام متأخرة',ov?'bad':'')}
-      ${kpi('status','alert','تحتاج تدخّل الشركاء',needsDecision().length,'تُرصد تلقائياً من التواريخ',needsDecision().length?'warn':'')}
-      ${kpi('opps','trend','فرص قيد الدراسة',os,S.opps.length+' فرصة في القائمة')}
-      ${kpi('weak','alert','نقاط ضعف مفتوحة',wo.length,wc?wc+' عالية الخطورة':'لا توجد نقاط عالية الخطورة',wc?'bad':'')}
-      ${kpi('plans','flag','خطط '+QNAME[cq.split('-')[1]],pq,S.plans.length+' خطة في خارطة الطريق')}
-      ${kpi('bd','target','منافسات مفتوحة',rdOpen,rdSoon?rdSoon+' تُغلق خلال 5 أيام':(pipeSigned?money(pipeSigned)+' موقَّعة من '+money(bdPlan().target):'هدف 2027: '+money(BD.target)),rdSoon?'warn':'')}
+    <div class="health">
+      ${ring(h.score,scoreCls(h.score),1,'مؤشر الصحة')}
+      <div class="health-t"><strong>${esc(h.label)}</strong><span>${h.rated} من ${h.total} محاور قيّمتها لجنة المراجعة</span>
+      <span class="muted sm">مستقر 100 · يحتاج متابعة 60 · حرج 25</span></div>
     </div>
   </section>
+  <section class="six">
+    ${pbox('إيراد مسجّل (ريال)',rev?NFC.format(rev):'—',priced.length+' من '+S.projects.length+' مشاريع مسعّرة'+(unpriced.length?' · '+unpriced.length+' بلا قيمة عقد':''),unpriced.length?'bad':'')}
+    ${pbox('الهامش المرجح',mPct==null?'—':pc(mPct),'القاعدة لا يقل عن '+P.margin+'% · مصروفات '+M(cost),mPct==null?'':mPct<P.margin?'bad':'ok')}
+    ${pbox('موقَّع من هدف 2027',signed?NFC.format(signed):'0','الهدف '+M(P.target),signed?'ok':'')}
+    ${pbox('خط العروض (ريال)',pipeAll?NFC.format(pipeAll):'—',pc(pipeAll/P.proposalsValue*100)+' من '+M(P.proposalsValue)+' المطلوبة')}
+    ${pbox('عروض مقدَّمة',sentN+' / '+P.proposals,sentN?'في 2027':'لم يُرسل عرض بعد',sentN?'':'bad')}
+    ${pbox('الطاقة (متعاقدون)',contract,perm+' دائم · '+days+' يوم عمل مسجّل')}
+  </section>
   <div class="grid">
-    <section class="panel s8"><h3>${ic('pulse')}مؤشرات الوضع الراهن<small>${CAN_WRITE?'اضغط على أي محور لتحديث تقييمه':'التقييم من ملف البيانات'}</small></h3>
+    <section class="panel s7"><h3>${ic('alert')}تنبيهات اليوم<small>${al.length} بنداً · من الأرقام والتواريخ</small></h3>
+      ${al.length?`<ul class="list">${al.slice(0,7).map(x=>`<li><span class="kind">${esc(x.k)}</span><span>${aBtn(x)}<span class="ls ${x.c}">${esc(x.why)}</span></span></li>`).join('')}</ul>`:empty('tick','لا تنبيهات','الأرقام والمواعيد كلها ضمن القواعد.')}
+    </section>
+    <section class="panel s5"><h3>${ic('gavel')}بانتظار قرارك</h3>
+      ${dec.length?`<ul class="conds">${dec.map(([n,t,em,v])=>`<li><span class="tick"></span><div><b>${n}</b> ${esc(t)}${em?`<small>${esc(em)}</small>`:''}</div><span class="r">${go(v,'افتح')}</span></li>`).join('')}</ul>`:empty('tick','لا شيء معلّق','كل البنود اعتُمدت أو أُجّلت.')}
+    </section>
+    <section class="panel s12"><h3>${ic('target')}المراجعة التنفيذية<small>القوة تُحسب من الأرقام؛ الضعف والفرص والمخاطر من ملف البيانات وتُعتمد من صفحاتها</small></h3>
+      <div class="swot">
+        ${col('القوة',str.length,'',str.slice(0,5).map(esc),'لا نقاط قوة محسوبة بعد')}
+        ${col('الضعف',weak.length,'weak',weak.slice(0,5).map(w=>esc(w.title)+' '+pill(sev(w)[0],sev(w)[1])),'لا نقاط ضعف مفتوحة')}
+        ${col('الفرص',sugg.length,'opps',sugg.slice(0,5).map(o=>esc(o.title)+' <span class="muted">أثر '+(o.impact||3)+' · جهد '+(o.effort||3)+'</span>'),'لا مقترحات بانتظار القرار')}
+        ${col('المخاطر',risks.length,'weak',risks.slice(0,5).map(w=>esc(String(w.title).replace(/^خطر:\s*/,''))+' '+pill(sev(w)[0],sev(w)[1])),'لا مخاطر مرصودة')}
+      </div>
+    </section>
+    <section class="panel s12"><h3>${ic('pulse')}مؤشرات لجنة المراجعة<small>${CAN_WRITE?'اضغط على أي محور لتحديث تقييمه':'التقييم من ملف البيانات'}</small></h3>
       ${areas.length?`<div class="areas">${areas.map(a=>{const st=ASTAT[a.status]||ASTAT.none;return `<button class="area" data-act="edit" data-col="areas" data-id="${esc(a.id)}">
         <span class="area-h"><span class="area-n">${esc(a.name)}</span>${pill(st[0],st[1])}</span>
         <span class="area-note">${esc(a.note||'لم تُضف ملاحظة بعد.')}</span>
-        <span class="area-f"><span class="trend ${esc(a.trend||'')}">${esc(TREND[a.trend]||'')}</span><span>${a.status&&a.status!=='none'?rel(a.updatedAt):'بانتظار التقييم'}${a.demo?' · مثال':''}</span></span></button>`}).join('')}</div>`
+        <span class="area-f"><span class="trend ${esc(a.trend||'')}">${esc(TREND[a.trend]||'')}</span><span>${a.status&&a.status!=='none'?rel(a.updatedAt):'بانتظار التقييم'}</span></span></button>`}).join('')}</div>`
       :empty('pulse','لا توجد محاور بعد','أضف محاور مثل المبيعات والتشغيل والمالية، ثم قيّم كل محور.','areas','إضافة محور')}
-      ${areas.length?`<div style="margin-top:12px"><button class="link" data-w data-act="add" data-col="areas">+ إضافة محور</button></div>`:''}
     </section>
-    <section class="panel s4"><h3>${ic('alert')}يحتاج تدخّل الشركاء<small>${ndAll.length?ndAll.length+' بنداً · يُرصد تلقائياً':''}</small></h3>
-      ${nd.length?`<ul class="list">${nd.map(x=>`<li><span class="kind">${esc(x.k)}</span><span><button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button><span class="ls ${x.c}">${x.auto?ic('clock','tiny'):''}${esc(x.why)}</span></span><span class="pill ${x.c} plain" aria-hidden="true">!</span></li>`).join('')}</ul>${ndAll.length>7?`<p class="muted sm" style="margin:10px 0 0">و${ndAll.length-7} بنود أخرى في «الملخص التنفيذي».</p>`:''}`
-      :empty('tick','لا شيء معلّق','لا توجد بنود متأخرة أو متوقفة الآن.')}
+    <section class="panel s7"><h3>${ic('flag')}الخطة مقابل الواقع<small>خطة 2027 المعتمدة مقابل ما في ملف البيانات</small></h3>
+      <div class="hbars">${vs.map(([l,a,t,txt,bad,inv])=>{const w=t?Math.min(100,a/t*100):0;return `<div class="hrow"><span class="hl">${esc(l)}<small>${esc(txt)}</small></span><span class="hb"><i style="width:${w.toFixed(0)}%${bad?';background:var(--bad)':(inv?';background:var(--ok)':(w>=100?';background:var(--ok)':''))}"></i></span><span class="num ${bad?'bad':''}">${pc(w)}</span></div>`}).join('')}</div>
+      <p class="muted sm" style="margin:8px 0 0">${go('bd','تعديل الخطة أو اعتمادها من صفحة تطوير الأعمال')}</p>
     </section>
-    <section class="panel s12"><h3>${ic('layers')}رحلة العمل · أين تقف مشاريعنا<small>${S.projects.length} مشروعاً عبر المراحل الست</small></h3>
-      <ol class="journey">${STAGES.map(([k,t],i)=>`<li class="${stageCount[i]?'has':''}"><span class="jn">${stageCount[i]}</span><span class="jt">${t}</span><span class="ji">المرحلة ${i+1}</span></li>`).join('')}</ol>
+    <section class="panel s5"><h3>${ic('cal')}المواعيد الحاكمة</h3>
+      ${up.length?`<ul class="list">${up.slice(0,7).map(x=>{const di=dueInfo(x.d);return `<li><span class="kind">${esc(x.k)}</span>${x.col?`<button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button>`:`<button class="lt" data-act="go" data-v="${x.v}">${esc(x.t)}</button>`}<span class="due ${di.c}">${esc(di.t)}</span></li>`}).join('')}</ul>`
+      :empty('cal','لا مواعيد قادمة','تظهر هنا مواعيد الخطة والمنافسات والتسليم.')}
     </section>
     <section class="panel s12"><h3>${ic('edit')}ملاحظات وقرارات سريعة<small>${API?`<button class="btn xs primary" data-act="compose">${ic('plus')}ملاحظة أو قرار</button>`:'تُفعَّل بعد ربط الكتابة من الموقع'}</small></h3>
       ${S.notes.length?`<ul class="notes">${S.notes.slice(0,8).map(n=>noteItem(n)).join('')}</ul>`:empty('edit','لا ملاحظات بعد','اكتب أول ملاحظة أو قرار سريع على أي مشروع، فيُحفظ في ملف البيانات ويظهر للجميع.')}
     </section>
-    <section class="panel s4"><h3>${ic('cal')}أقرب المواعيد</h3>
-      ${up.length?`<ul class="list">${up.slice(0,7).map(x=>{const di=dueInfo(x.d);return `<li><span class="kind">${esc(x.k)}</span><button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button><span class="due ${di.c}">${esc(di.t)}</span></li>`}).join('')}</ul>`
-      :empty('cal','لا مواعيد قادمة','أضف تواريخ استحقاق للمهام ومواعيد تسليم للمشاريع لتظهر هنا.')}
-    </section>
-    <section class="panel s4"><h3>${ic('check')}إنجاز المهام</h3>
-      <div class="health" style="margin:0 0 10px">${ring(tp,tp==null?'':'ok',0,'منجز')}<div class="health-t"><strong class="num">${done} / ${S.tasks.length}</strong><span>مهمة منجزة</span></div></div>
-      ${byOwner.length?byOwner.map(([n,c,o])=>`<div class="hbar"><span class="hb-l">${esc(n)}</span><span class="hb-t"><i class="${o?'bad':''}" style="width:${(c/mx*100).toFixed(0)}%"></i></span><b>${c}</b></div>`).join('')+'<p class="muted sm" style="margin:6px 0 0">المهام المفتوحة لكل شريك؛ الأحمر يعني وجود مهام متأخرة.</p>':''}
-    </section>
-    <section class="panel s4 feed"><h3>${ic('clock')}آخر التحديثات</h3>
-      ${feed.length?`<ul class="list">${feed.slice(0,7).map(({col,x})=>`<li><span class="kind">${KIND[col]}</span><span><button class="lt" data-act="edit" data-col="${col}" data-id="${esc(x.id)}">${esc(x.title||x.name)}</button><span class="ls">${who(x.updatedBy)}</span></span><span class="due">${esc(rel(x.updatedAt||x.createdAt))}</span></li>`).join('')}</ul>`
-      :empty('clock','لا تحديثات بعد','ستظهر هنا كل إضافة أو تعديل يجريه الشركاء.')}
-    </section>
   </div>`;
 };
 
-VIEWS.work=function(){
-  const ps=S.projects.filter(p=>(!UI.wSector||p.sector===UI.wSector)&&(!UI.wService||p.service===UI.wService)&&ownerMatch(p,UI.wOwner));
-  const ap=ps.filter(p=>p.stage!=='impact'&&p.health!=='done');
-  const late=ps.filter(isProjLate);
-  const val=ap.reduce((s,p)=>s+(+p.value||0),0);
-  const svc=SERVICES.map(s=>[s,ps.filter(p=>p.service===s).length]).filter(x=>x[1]);const smx=Math.max(1,...svc.map(x=>x[1]));
-  const sec=SECTORS.map(s=>[s,ps.filter(p=>p.sector===s).length]).concat([['غير محدد',ps.filter(p=>!p.sector).length]]).filter(x=>x[1]);const cmx=Math.max(1,...sec.map(x=>x[1]));
-  const card=p=>{const hh=projHealth(p),closed=p.stage==='impact'||p.health==='done',di=dueInfo(p.due,closed);const si=STAGES.findIndex(s=>s[0]===(p.stage||'idea'));
-    return `<article class="card" data-act="edit" data-col="projects" data-id="${esc(p.id)}" tabindex="0">
-      <div class="card-h"><h4>${esc(p.title)} ${demoChip(p)}</h4>${pill(hh[0],hh[1])}</div>
-      ${p.client?`<div class="muted sm">${esc(p.client)}</div>`:''}
-      ${p.pm&&pName(p.pm)?`<div class="sm">مدير المشروع: ${pBadge(p.pm)}</div>`:''}
-      ${(p.service||p.sector||S.notes.some(n=>n.project===p.id)||S.tasks.some(t=>t.project===p.id))?`<div class="tags">${p.service?`<span class="tag">${esc(p.service)}</span>`:''}${p.sector?`<span class="tag">${esc(p.sector)}</span>`:''}${(c=>c?`<span class="tag">${ic('edit','tiny')}${c===1?'ملاحظة':c+' ملاحظات'}</span>`:'')(S.notes.filter(n=>n.project===p.id).length)}${(c=>c?`<span class="tag">${ic('check','tiny')}${c===1?'مهمة':c+' مهام'}</span>`:'')(S.tasks.filter(t=>t.project===p.id&&!isDone(t)).length)}</div>`:''}
-      ${(()=>{const f=fin(p);return f.has?`<div class="cost-l"><span>${ic('users')}${f.heads} فرداً</span><span>المصروفات ${money(f.total)}</span>${f.pct!=null?`<span class="${marginCls(f)}">هامش ${Math.round(f.pct)}%</span>`:''}</div>`:''})()}
-      ${projDone(p)||isProjLate(p)?'':staleChip(p)}${linkChips(p)}
-      <div class="card-f">${pBadge(p.owner)}${p.value?`<span class="val">${money(+p.value)}</span>`:''}${p.due?`<span class="due ${di.c}">${esc(di.t)}</span>`:''}</div>
-      ${CAN_WRITE?`<div class="mv">${si>0?`<button data-act="stage" data-id="${esc(p.id)}" data-dir="-1" title="إرجاع للمرحلة السابقة">${ic('right')}رجوع</button>`:''}${si<STAGES.length-1?`<button data-act="stage" data-id="${esc(p.id)}" data-dir="1" title="نقل للمرحلة التالية">التالية${ic('left')}</button>`:''}</div>`:''}
-    </article>`};
-  return head('متابعة الأعمال','رحلة كل مشروع من الفكرة حتى قياس الأثر','المراحل الست نفسها التي تعدون بها عملاءكم: الفكرة، التخطيط، الإنتاج، الاعتماد، التسليم، ثم قياس الأثر.',
-    selF('wSector','القطاع',SECTORS,'كل القطاعات')+selF('wService','الخدمة',SERVICES,'كل الخدمات')+selF('wOwner','الشريك',partnerOpts(),'كل الشركاء')+addBtn('projects','مشروع جديد'))+`
-  <div class="stats">
-    <div class="stat"><b>${ps.length}</b><span>مشروعاً في العرض</span></div>
-    <div class="stat acc"><b>${ap.length}</b><span>جارٍ تنفيذها</span></div>
-    <div class="stat"><b>${val?money(val):'—'}</b><span>قيمة المشاريع الجارية</span></div>
-    <div class="stat ${late.length?'bad':''}"><b>${late.length}</b><span>متأخرة أو متعثرة</span></div>
-  </div>
-  ${S.projects.length?`<div class="boardwrap"><div class="board">${STAGES.map(([k,t],i)=>{const list=ps.filter(p=>(p.stage||'idea')===k);
-    return `<section class="col" aria-label="${t}"><div class="col-h"><span class="ci">${i+1}</span><b>${t}</b><span class="cn">${list.length}</span></div>${list.map(card).join('')||'<div class="muted sm" style="padding:6px 4px">لا مشاريع هنا</div>'}</section>`}).join('')}</div></div>
-  <div class="grid" style="margin-top:16px">
-    <section class="panel s6"><h3>${ic('layers')}المشاريع حسب نوع الخدمة</h3>${svc.length?svc.map(([n,c])=>`<div class="hbar"><span class="hb-l" title="${esc(n)}">${esc(n)}</span><span class="hb-t"><i style="width:${(c/smx*100).toFixed(0)}%"></i></span><b>${c}</b></div>`).join(''):'<p class="muted sm">حدّد نوع الخدمة للمشاريع لتظهر هنا.</p>'}</section>
-    <section class="panel s6"><h3>${ic('brief')}المشاريع حسب القطاع</h3>${sec.map(([n,c])=>`<div class="hbar"><span class="hb-l">${esc(n)}</span><span class="hb-t"><i class="${n==='غير محدد'?'':'ok'}" style="width:${(c/cmx*100).toFixed(0)}%"></i></span><b>${c}</b></div>`).join('')}</section>
-  </div>`:`<div class="panel">${empty('brief','لا مشاريع بعد','أضف أول مشروع وحدد مرحلته في رحلة العمل.','projects','مشروع جديد')}</div>`}`;
-};
-
-VIEWS.tasks=function(){
-  const f=UI.taskFilter;
-  let ts=S.tasks.filter(t=>ownerMatch(t,UI.taskOwner)&&(UI.taskKind==='proj'?t.project:UI.taskKind==='gen'?!t.project:true));
-  ts=ts.filter(t=>f==='open'?!isDone(t):f==='over'?isOver(t):f==='done'?isDone(t):true);
-  ts.sort((a,b)=>(isDone(a)-isDone(b))||((PRIO[b.priority]||PRIO.mid)[2]-(PRIO[a.priority]||PRIO.mid)[2])||((pd(a.due)||9e15)-(pd(b.due)||9e15)));
-  const ot=openTasks(),wk=ot.filter(t=>{const n=dTo(t.due);return n!=null&&n>=0&&n<=7}).length;
-  const row=(t,showOwner)=>{const d=isDone(t),pr=PRIO[t.priority]||PRIO.mid,st=TSTAT[t.status]||TSTAT.todo,di=dueInfo(t.due,d);
-    return `<div class="trow ${d?'is-done':''}"><button class="tick" data-act="tick" data-id="${esc(t.id)}" aria-pressed="${d}" aria-label="${d?'إعادة فتح المهمة':'تحديد كمنجزة'}" ${CAN_WRITE?'':'disabled'}>${ic('tick')}</button>
-      <div><button class="tt" data-act="edit" data-col="tasks" data-id="${esc(t.id)}">${esc(t.title)}</button>
-      <div class="tmeta">${pill(pr[0],pr[1])}${d?'':pill(st[0],st[1])}${showOwner?pBadge(t.owner):''}${t.project&&S.projects.find(x=>x.id===t.project)?`<button class="tag ptag" data-act="edit" data-col="projects" data-id="${esc(t.project)}">${ic('brief','tiny')}${esc(S.projects.find(x=>x.id===t.project).title)}</button>`:'<span class="tag">مهمة عامة</span>'}${t.area&&aName(t.area)?`<span class="tag">${esc(aName(t.area))}</span>`:''}${d||isOver(t)?'':staleChip(t)}${demoChip(t)}${linkChips(t)}</div></div>
-      <span class="due ${di.c}">${esc(di.t)}</span></div>`};
-  let body='';
-  if(!S.tasks.length)body=`<div class="panel">${empty('check','لا مهام بعد','أضف المهام المتفق عليها في اجتماع الشركاء وحدد مسؤولاً وموعداً لكل منها.','tasks','مهمة جديدة')}</div>`;
-  else if(!ts.length)body=`<div class="panel">${empty('check','لا مهام بهذا التصفية','غيّر التصفية لعرض مهام أخرى.')}</div>`;
-  else if(UI.taskView==='project'){
-    const groups=S.projects.filter(p=>ts.some(t=>t.project===p.id)).map(p=>({p,list:ts.filter(t=>t.project===p.id)}));
-    const gen=ts.filter(t=>!t.project);
-    body=`<div class="groups">${groups.map(({p,list})=>`<section class="group"><button class="group-h" data-act="edit" data-col="projects" data-id="${esc(p.id)}"><span class="gav">${ic('brief')}</span><span><span class="gn">${esc(p.title)}</span><br><span class="gr">${esc(stageName(p))}${p.pm&&pName(p.pm)?' · مدير المشروع: '+esc(pName(p.pm)):''}</span></span><span class="gc">${pill(list.length+' مهام','',1)}${ic('left','chev')}</span></button>${list.map(t=>row(t,true)).join('')}</section>`).join('')}
-      ${gen.length?`<section class="group"><div class="group-h" style="cursor:default"><span class="gav">${ic('check')}</span><span><span class="gn">مهام عامة</span><br><span class="gr">غير مرتبطة بمشروع</span></span><span class="gc">${pill(gen.length+' مهام','',1)}</span></div>${gen.map(t=>row(t,true)).join('')}</section>`:''}</div>`;
-  } else if(UI.taskView==='owner'){
-    const groups=partnersSorted().map(p=>({id:p.id,n:p.name,r:(p.main?'الشريك الرئيسي المفوّض · ':'')+(p.role||'شريك'),demo:p.demo,list:ts.filter(t=>t.owner===p.id)}))
-      .concat(S.staff.map(x=>({id:x.id,n:x.name,r:(x.title||'موظف')+' · '+(STYPE[x.type]||STYPE.perm)[0],demo:x.demo,list:ts.filter(t=>t.owner===x.id)})));
-    groups.push({id:'_none',n:'غير مُسند',r:'مهام بانتظار تحديد مسؤول',list:ts.filter(t=>!pById(t.owner))});
-    body=`<div class="groups">${groups.filter(g=>g.list.length).map(g=>{const all=S.tasks.filter(t=>g.id==='_none'?!pById(t.owner):t.owner===g.id),dn=all.filter(isDone).length,ovr=all.filter(isOver).length,urg=all.filter(t=>!isDone(t)&&t.priority==='urgent').length,cl=UI.closed[g.id];
-      return `<section class="group ${cl?'closed':''}"><button class="group-h" data-act="fold" data-id="${esc(g.id)}" aria-expanded="${!cl}"><span class="gav">${esc(ini(g.n))}</span><span><span class="gn">${esc(g.n)}</span>${g.demo?' <span class="demo">مثال</span>':''}<br><span class="gr">${esc(g.r||'')}</span></span>
-        <span class="gc">${urg?pill(urg+' عاجلة','bad'):''}${ovr?pill(ovr+' متأخرة','warn'):''}${pill(g.list.length+' في العرض','',1)}${ic('down','chev')}</span></button>
-        <div class="gbar" title="نسبة الإنجاز"><i style="width:${all.length?(dn/all.length*100).toFixed(0):0}%"></i></div>
-        ${cl?'':g.list.map(t=>row(t,false)).join('')}</section>`}).join('')}</div>`;
-  } else if(UI.taskView==='board'){
-    body=`<div class="boardwrap"><div class="kanban">${Object.entries(TSTAT).map(([k,v])=>{const l=ts.filter(t=>(t.status||'todo')===k);
-      return `<section class="col"><div class="col-h"><b>${v[0]}</b><span class="cn">${l.length}</span></div>${l.map(t=>{const pr=PRIO[t.priority]||PRIO.mid,di=dueInfo(t.due,isDone(t));
-      return `<article class="card" data-act="edit" data-col="tasks" data-id="${esc(t.id)}" tabindex="0"><h4>${esc(t.title)}</h4><div class="tags">${pill(pr[0],pr[1])}${demoChip(t)}</div><div class="card-f">${pBadge(t.owner)}<span class="due ${di.c}">${esc(di.t)}</span></div></article>`}).join('')||'<div class="muted sm" style="padding:6px 4px">—</div>'}</section>`}).join('')}</div></div>`;
-  } else {
-    body=`<div class="panel" style="padding:6px 8px"><div class="boardwrap"><table class="tbl"><thead><tr><th>المهمة</th><th>المسؤول</th><th>الأولوية</th><th>الحالة</th><th>الاستحقاق</th></tr></thead><tbody>${ts.map(t=>{const pr=PRIO[t.priority]||PRIO.mid,st=TSTAT[t.status]||TSTAT.todo,di=dueInfo(t.due,isDone(t));
-      return `<tr><td><button class="tt" data-act="edit" data-col="tasks" data-id="${esc(t.id)}">${esc(t.title)}</button></td><td>${pBadge(t.owner)}</td><td>${pill(pr[0],pr[1])}</td><td>${pill(st[0],st[1])}</td><td><span class="due ${di.c}">${esc(di.t)}</span></td></tr>`}).join('')}</tbody></table></div></div>`;
-  }
-  const segB=(k,v,t)=>`<button data-act="ui" data-k="${k}" data-v="${v}" aria-pressed="${UI[k]===v}">${t}</button>`;
-  return head('المهام','مهام الشركاء ومن يتولاها','مهام المشاريع تُربط من عمود «المشروع» في ورقة المهام، والمهام العامة يُترك فيها العمود فارغاً.',
-    `<span class="seg">${segB('taskView','project','حسب المشروع')}${segB('taskView','owner','حسب المسؤول')}${segB('taskView','board','لوحة الحالة')}${segB('taskView','list','قائمة')}</span>`+addBtn('tasks','مهمة جديدة'))+`
-  <div class="stats">
-    <div class="stat"><b>${ot.length}</b><span>مهمة مفتوحة</span></div>
-    <div class="stat ${ot.filter(isOver).length?'bad':''}"><b>${ot.filter(isOver).length}</b><span>متأخرة عن موعدها</span></div>
-    <div class="stat warn"><b>${wk}</b><span>تستحق خلال 7 أيام</span></div>
-    <div class="stat"><b>${S.tasks.filter(isDone).length}</b><span>منجزة</span></div>
-  </div>
-  <div class="ph-act" style="margin-bottom:14px"><span class="seg">${segB('taskKind','all','كل المهام')}${segB('taskKind','proj','مهام المشاريع')}${segB('taskKind','gen','مهام عامة')}</span><span class="seg">${segB('taskFilter','open','المفتوحة')}${segB('taskFilter','over','المتأخرة')}${segB('taskFilter','done','المنجزة')}${segB('taskFilter','all','الكل')}</span>${selF('taskOwner','المسؤول',partnerOpts(1),'كل المسؤولين')}</div>
-  ${body}`;
-};
-
-VIEWS.opps=function(){
-  const all=S.opps.slice().sort((a,b)=>oppScore(b)-oppScore(a));
-  const num=new Map(all.map((o,i)=>[o.id,i+1]));
-  const list=all.filter(o=>!UI.oFilter||o.status===UI.oFilter);
-  const me=myId();
-  // matrix
-  const W=420,H=300,L=16,R=404,T=14,B=262,cx=(L+R)/2,cy=(T+B)/2;
-  const X=e=>(L+30)+(5-e)/4*(R-L-60), Y=i=>(T+46)+(5-i)/4*(B-T-86);
-  const grp={};all.forEach(o=>{const k=(o.effort||3)+'-'+(o.impact||3);(grp[k]=grp[k]||[]).push(o.id)});
-  const pts=all.map(o=>{const e=o.effort||3,i=o.impact||3,g=grp[e+'-'+i],n=g.indexOf(o.id),off=(n-(g.length-1)/2)*25;return {o,x:X(e)+off,y:Y(i)}});
-  const svg=`<svg class="mx" viewBox="0 0 ${W} ${H}" role="img" aria-label="مصفوفة الأثر مقابل الجهد">
-    <rect class="q win" x="${cx}" y="${T}" width="${R-cx}" height="${cy-T}" rx="10"/><rect class="q" x="${L}" y="${T}" width="${cx-L}" height="${cy-T}" rx="10"/>
-    <rect class="q" x="${cx}" y="${cy}" width="${R-cx}" height="${B-cy}" rx="10"/><rect class="q" x="${L}" y="${cy}" width="${cx-L}" height="${B-cy}" rx="10"/>
-    <text class="ql win" x="${R-12}" y="${T+21}" text-anchor="end">مكاسب سريعة</text>
-    <text class="ql" x="${cx-12}" y="${T+21}" text-anchor="end">رهانات استراتيجية</text>
-    <text class="ql" x="${R-12}" y="${B-12}" text-anchor="end">تحسينات بسيطة</text>
-    <text class="ql" x="${cx-12}" y="${B-12}" text-anchor="end">تُؤجَّل</text>
-    <text class="tk" x="${R}" y="${B+20}" text-anchor="end">جهد أقل</text>
-    <text class="tk" x="${L}" y="${B+20}" text-anchor="start">جهد أكبر</text>
-    <text class="tk" x="${cx}" y="${B+20}" text-anchor="middle">الجهد المطلوب</text>
-    <text class="tk" x="${cx}" y="${B+36}" text-anchor="middle">الأثر يزداد كلما ارتفعت النقطة</text>
-    ${pts.map(p=>`<a data-act="edit" data-col="opps" data-id="${esc(p.o.id)}"><title>${esc(p.o.title)}</title><circle class="dot ${p.o.suggested?'s':''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11"/><text class="dn ${p.o.suggested?'s':''}" x="${p.x.toFixed(1)}" y="${(p.y+4).toFixed(1)}" text-anchor="middle">${num.get(p.o.id)}</text></a>`).join('')}
-  </svg>`;
-  const card=o=>{const st=OSTAT[o.status]||OSTAT.idea,v=votesOf(o.id),mine=me&&v.some(x=>x.by===me);
-    return `<article class="opp"><span class="opp-n">${num.get(o.id)}</span>
-      <div><div class="opp-h"><h4>${esc(o.title)}</h4>${sugChip(o)}</div>${o.desc?`<p>${esc(o.desc)}</p>`:''}
-        <div class="opp-m">${o.category?`<span class="tag">${esc(o.category)}</span>`:''}${pill(st[0],st[1])}<span class="meter">الأثر ${dots(o.impact)}</span><span class="meter">الجهد ${dots(o.effort)}</span>${o.owner?pBadge(o.owner):''}</div></div>
-      <div class="opp-a"><button class="vote ${mine?'on':''}" data-act="vote" data-id="${esc(o.id)}" ${CAN_WRITE&&me?'':'disabled'} aria-pressed="${!!mine}" title="${v.length} من الشركاء يؤيدون">${ic('thumb')}أؤيد <b>${v.length}</b></button>
-        <span style="display:flex;gap:6px">${o.suggested?`<button class="btn xs" data-w data-act="approve" data-col="opps" data-id="${esc(o.id)}">اعتماد</button>`:''}<button class="icon-btn sm" data-w data-act="edit" data-col="opps" data-id="${esc(o.id)}" aria-label="تعديل">${ic('edit')}</button></span></div>
-    </article>`};
-  return head('فرص التطوير والتحسين','أين نكبر، وأين نعمل بذكاء أكبر','رتّبوا الفرص بالأثر والجهد، وصوّتوا على ما تؤيدونه. الترتيب يجمع الأثر والجهد وعدد المؤيدين.',
-    selF('oFilter','الحالة',pairs(OSTAT),'كل الحالات')+addBtn('opps','فرصة جديدة'))+`
-  ${S.opps.length?`<div class="grid"><section class="panel s5 stick"><h3>${ic('target')}مصفوفة الأثر والجهد<small>الأرقام تطابق ترتيب القائمة</small></h3>${svg}
-    <p class="muted sm" style="margin:8px 0 0">الدوائر المفرغة فرص مقترحة لم تُعتمد بعد. ابدأوا بربع «مكاسب سريعة».</p></section>
-    <section class="s7"><div class="opps">${list.map(card).join('')||`<div class="panel">${empty('trend','لا فرص بهذه الحالة','غيّر التصفية لعرض فرص أخرى.')}</div>`}</div></section></div>`
-  :`<div class="panel">${empty('trend','لا فرص بعد','سجّلوا أفكار النمو والتحسين وقيّموا أثر كل فكرة والجهد المطلوب لها.','opps','فرصة جديدة')}</div>`}`;
-};
-
-VIEWS.weak=function(){
-  const f=UI.wkFilter;
-  const list=S.weak.filter(w=>f==='active'?w.status!=='closed':f==='all'?true:w.status===f)
-    .sort((a,b)=>((SEV[b.severity]||SEV.mid)[2]-(SEV[a.severity]||SEV.mid)[2])||((a.status==='open'?0:1)-(b.status==='open'?0:1)));
-  const act=S.weak.filter(w=>w.status!=='closed');
-  const rows=S.areas.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(a=>({n:a.name,l:act.filter(w=>w.area===a.id)}));
-  const orphan=act.filter(w=>!aName(w.area));if(orphan.length)rows.push({n:'غير مصنّفة',l:orphan});
-  const mx=Math.max(1,...rows.flatMap(r=>Object.keys(SEV).map(s=>r.l.filter(w=>w.severity===s).length)));
-  const sevTone={crit:'var(--bad)',high:'var(--warn)',mid:'var(--info)',low:'var(--fg-3)'};
-  const heat=`<div class="boardwrap"><table class="heat"><thead><tr><th></th>${Object.values(SEV).map(s=>`<th>${s[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th class="rh">${esc(r.n)}</th>${Object.keys(SEV).map(s=>{const c=r.l.filter(w=>w.severity===s).length;return `<td class="${c?'v':''}" style="${c?`background:color-mix(in srgb,${sevTone[s]} ${Math.round(16+c/mx*44)}%,transparent)`:''}">${c||'·'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const card=w=>{const sv=SEV[w.severity]||SEV.mid,st=WSTAT[w.status]||WSTAT.open;
-    return `<article class="wcard" data-act="edit" data-col="weak" data-id="${esc(w.id)}" tabindex="0">
-      <div class="wcard-h"><div><h4>${esc(w.title)}</h4></div><span class="sevbar ${sv[1]}" title="خطورة ${sv[0]}">${[1,2,3,4].map(i=>`<i class="${i<=sv[2]?'on':''}"></i>`).join('')}</span></div>
-      <div class="wmeta">${pill('خطورة '+sv[0],sv[1]==='mute'?'':sv[1],1)}${pill(st[0],st[1])}${aName(w.area)?`<span class="tag">${esc(aName(w.area))}</span>`:''}${pBadge(w.owner)}${sugChip(w)}</div>
-      ${(w.cause||w.fix)?`<div class="wgrid">${w.cause?`<div class="wf"><b>السبب الجذري</b>${esc(w.cause)}</div>`:''}${w.fix?`<div class="wf"><b>خطة المعالجة</b>${esc(w.fix)}</div>`:''}</div>`:''}
-      ${w.suggested&&CAN_WRITE?`<div><button class="btn xs" data-w data-act="approve" data-col="weak" data-id="${esc(w.id)}">تأكيد كنقطة ضعف فعلية</button></div>`:''}
-    </article>`};
-  const segB=(v,t)=>`<button data-act="ui" data-k="wkFilter" data-v="${v}" aria-pressed="${UI.wkFilter===v}">${t}</button>`;
-  return head('نقاط الضعف','ما يبطئنا، ومن يعالجه','لكل نقطة ضعف سبب جذري وخطة معالجة ومسؤول. النقاط عالية الخطورة بلا معالجة تُرفع تلقائياً إلى «يحتاج تدخّل الشركاء».',
-    `<span class="seg">${segB('active','القائمة')}${segB('open','مفتوحة')}${segB('treating','قيد المعالجة')}${segB('closed','تمت معالجتها')}</span>`+addBtn('weak','نقطة ضعف'))+`
-  ${S.weak.length?`<div class="grid"><section class="panel s4 stick"><h3>${ic('alert')}خريطة الخطورة<small>النقاط القائمة فقط</small></h3>${heat}
-    <p class="muted sm" style="margin:10px 0 0">كل خلية تعدّ نقاط الضعف القائمة في المحور حسب خطورتها.</p></section>
-    <section class="s8"><div class="wk">${list.map(card).join('')||`<div class="panel">${empty('tick','لا نقاط هنا','لا توجد نقاط ضعف بهذه الحالة.')}</div>`}</div></section></div>`
-  :`<div class="panel">${empty('alert','لا نقاط ضعف مسجلة','سجّلوا ما يعيق النمو أو الجودة، مع سببه الجذري وخطة معالجته.','weak','نقطة ضعف')}</div>`}`;
-};
-
-VIEWS.plans=function(){
-  const cq=curQ();
-  const bucket=p=>{const q=p.quarter||cq;if(q!=='later'&&q<cq)return 'past';return QUARTERS.includes(q)?q:'later'};
-  const qs=QUARTERS.filter(q=>q!=='later');if(S.plans.some(p=>bucket(p)==='past'))qs.unshift('past');if(S.plans.some(p=>bucket(p)==='later'))qs.push('later');
-  const plan=p=>{const st=PSTAT[p.status]||PSTAT.planned,pr=msProg(p),m=Array.isArray(p.ms)?p.ms:[];
-    return `<article class="card" data-act="edit" data-col="plans" data-id="${esc(p.id)}" tabindex="0">
-      <div class="card-h"><h4>${esc(p.title)}</h4>${pill(st[0],st[1])}</div>
-      ${p.goal?`<div class="muted sm">${esc(p.goal)}</div>`:''}${linkChips(p)}
-      ${pr!=null?`<div><div class="prog ${pr>=100?'ok':''}"><i style="width:${pr.toFixed(0)}%"></i></div><div class="muted sm" style="margin-top:4px">${m.filter(x=>x.done).length} من ${m.length} معالم</div></div>`:''}
-      <div class="card-f">${pBadge(p.owner)}${sugChip(p)}${demoChip(p)}</div></article>`};
-  const tg=t=>{const a=+t.actual||0,g=+t.target||0,p=g?Math.min(100,a/g*100):null;
-    return `<div class="tg" data-act="edit" data-col="targets" data-id="${esc(t.id)}" role="button" tabindex="0"><span><span class="tn">${esc(t.name)} ${demoChip(t)}</span><span class="tp">${esc([t.period,t.note].filter(Boolean).join(' · '))}</span></span>
-      <div class="prog ${p>=100?'ok':''}"><i style="width:${p==null?0:p.toFixed(0)}%"></i></div>
-      <span class="tv">${t.actual!=null&&t.actual!==''?NF.format(a):'—'} <small>/ ${g?NF.format(g):'حدّد المستهدف'} ${esc(t.unit||'')}</small></span></div>`};
-  return head('الخطط المستقبلية','خارطة الطريق والمستهدفات','الخطط موزعة على الأرباع القادمة، وتقدّم كل خطة يُحسب من معالمها. المستهدفات تقارن المحقق بالمطلوب.',addBtn('plans','خطة جديدة'))+`
-  ${S.plans.length?`<div class="panel" style="padding:14px"><div class="boardwrap"><div class="road">${qs.map(q=>{const l=S.plans.filter(p=>bucket(p)===q);
-    return `<section class="qcol ${q===cq?'now':''}"><div class="qh"><b>${qLabel(q)}</b><span>${q===cq?'الآن · ':''}${l.length} خطة</span></div>${l.map(plan).join('')||'<div class="muted sm" style="padding:4px">لا خطط في هذا الربع</div>'}</section>`}).join('')}</div></div></div>`
-  :`<div class="panel">${empty('flag','لا خطط بعد','أضيفوا خطط الأرباع القادمة مع معالمها ليُقاس تقدّمها.','plans','خطة جديدة')}</div>`}
-  <section class="panel" style="margin-top:16px"><h3>${ic('target')}المستهدفات والأرقام المرجعية<small><button class="link" data-w data-act="add" data-col="targets">+ مستهدف</button></small></h3>
-    ${S.targets.length?S.targets.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(tg).join(''):empty('target','لا مستهدفات بعد','أضف مستهدفات مثل الإيراد السنوي وعدد العملاء الجدد.','targets','مستهدف')}
-  </section>`;
-};
-
-const stageName=p=>{const st=STAGES.find(x=>x[0]===(p.stage||'idea'));return st?st[1]:''};
-const catName=k=>{const c=CCAT.find(x=>x[0]===k);return c?c[1]:'أخرى'};
-function endInfo(d){const n=dTo(d);if(n==null)return null;if(n<0)return {t:'انتهى منذ '+nDays(-n),c:'bad'};if(n===0)return {t:'ينتهي اليوم',c:'bad'};if(n<=7)return {t:'ينتهي بعد '+nDays(n),c:'bad'};if(n<=30)return {t:'ينتهي بعد '+nDays(n),c:'warn'};return {t:'حتى '+fmtD(d,{day:'numeric',month:'short',year:'numeric'}),c:''}}
 VIEWS.team=function(){
   const act=S.staff.filter(x=>x.active!=='no'),byN=(a,b)=>String(a.name).localeCompare(String(b.name),'ar');
   const perm=act.filter(x=>(x.type||'perm')==='perm').sort(byN),con=act.filter(x=>x.type==='contract').sort((a,b)=>(pd(a.contractEnd)||9e15)-(pd(b.contractEnd)||9e15));
