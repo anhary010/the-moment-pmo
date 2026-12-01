@@ -1011,7 +1011,7 @@ async function loadStatic(){
   COLS.forEach(c=>S[c]=Array.isArray(d[c])?d[c]:[]);applyPending();
   MODE='static';CAN_WRITE=false;CAN_KNOWN=true;
   const m=$('#modeChip');m.textContent=live?'مباشر من Google Sheets · '+new Date().toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'}):'آخر تحديث: '+fmtStamp(META.publishedAt);m.className='mode ok';m.hidden=false;
-  $('#footMode').textContent=live?'البيانات تُقرأ مباشرة من ملف Google Sheets، وتتحدث كل دقيقتين':'البيانات من ملف Excel الخاص بمدير المشاريع · نُشرت '+fmtStamp(META.publishedAt);
+  $('#footMode').textContent=live?'':'البيانات من ملف Excel الخاص بمدير المشاريع · نُشرت '+fmtStamp(META.publishedAt);
   setNote(cfg&&cfg.base&&!live?'تعذّر الوصول إلى ملف Google Sheets الآن، فتظهر آخر نسخة محفوظة.':'');render();
 }
 function startLocal(msg){
@@ -1057,7 +1057,7 @@ function fin(p){if(p.fin)return p.fin;const team=Array.isArray(p.team)?p.team:[]
   return {perm,contract,ops,byCat,total,value,margin:value?value-total:null,pct:value?(value-total)/value*100:null,heads,est,miss,has:!!(team.length||costs.length)}}
 const marginCls=f=>f.pct==null?'':f.pct<0?'bad':f.pct<20?'warn':'ok';
 function finHtml(f){
-  if(!f.has)return `<p class="muted sm" style="margin:0">${CAN_WRITE?'أضف الموظفين والمصاريف أعلاه لتظهر المصروفات والهامش هنا.':'لم تُحدَّد الطاقات والمصاريف لهذا المشروع في ملف البيانات بعد.'}</p>`;
+  if(!f.has)return `<p class="muted sm" style="margin:0">${CAN_WRITE?'لم تُحدَّد الطاقات والمصاريف بعد.':'لم تُحدَّد الطاقات والمصاريف بعد.'}</p>`;
   return `<div class="fin-g"><div><span>الموظفون المسندون · دائمون</span><b>${sar(f.perm)}</b></div><div><span>الموظفون المسندون · عقود</span><b>${sar(f.contract)}</b></div><div><span>المصاريف التشغيلية الأخرى</span><b>${sar(f.ops)}</b></div><div class="t"><span>المصروفات</span><b>${sar(f.total)}</b></div>
     <div class="t ${marginCls(f)}"><span>الهامش</span><b>${f.margin==null?'أدخل قيمة العقد':sar(f.margin)+' · '+Math.round(f.pct)+'%'}</b></div></div>
     <p class="muted sm" style="margin:8px 0 0">${f.heads} موظفاً مسنداً${f.est?' · '+f.est+' أدوار بأجر محسوب من قائمة الموظفين':''}${f.miss?' · <span style="color:var(--warn)">'+f.miss+' أدوار بلا أجر</span>':''}</p>`}
@@ -1135,8 +1135,8 @@ async function resolvePeople(){
     b.textContent=(p&&p.name)||'أحد الشركاء';if(p&&p.avatarUrl){img.src=p.avatarUrl;img.hidden=false}});
 }
 const who=uid=>MODE==='static'?'<span class="who"><b>تحديث ملف البيانات</b></span>':uid?`<span class="who" data-uid="${esc(uid)}"><img alt="" hidden><b></b></span>`:`<span class="who"><b>إعداد أولي</b></span>`;
-function empty(icon,title,text,col,btn){return `<div class="empty">${ic(icon)}<h4>${esc(title)}</h4><p>${esc(text)}</p>${col?`<button class="btn primary" data-w data-act="add" data-col="${col}">${ic('plus')}${esc(btn)}</button>`:''}</div>`}
-function head(eye,title,desc,actions){return `<div class="ph"><div><div class="eyebrow">${esc(eye)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="ph-act">${actions||''}</div></div>`}
+function empty(icon,title,text,col,btn){return `<div class="empty">${ic(icon)}<h4>${esc(title)}</h4>${col?`<button class="btn primary" data-w data-act="add" data-col="${col}">${ic('plus')}${esc(btn)}</button>`:''}</div>`}
+function head(eye,title,desc,actions){return `<div class="ph"><div><div class="eyebrow">${esc(eye)}</div><h1>${esc(title)}</h1></div><div class="ph-act">${actions||''}</div></div>`}
 const addBtn=(col,t)=>`<button class="btn primary" data-w data-act="add" data-col="${col}">${ic('plus')}${esc(t)}</button>`;
 function selF(key,label,opts,all){return `<select class="sel" data-filter="${key}" aria-label="${esc(label)}"><option value="">${esc(all||'الكل')}</option>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${UI[key]===v?'selected':''}>${esc(t)}</option>`}).join('')}</select>`}
 const partnerOpts=withStaff=>partnersSorted().map(p=>[p.id,p.name]).concat(withStaff?S.staff.filter(x=>x.active!=='no').map(x=>[x.id,x.name+' · موظف']):[]).concat([['_none','غير مُسند']]);
@@ -1161,7 +1161,7 @@ function applyPending(){const cut=Date.now()-15*60000;PENDING.filter(x=>x.ts>cut
 async function bdPost(payload,onOk){
   const pin=lsGet('tm-pin');
   if(!pin){BD_NEXT={payload,onOk};openModal(`<div class="sheet-h"><h2>رمز الكتابة</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
-    <div class="sheet-b"><p class="muted sm" style="margin-top:0">يُطلب مرة واحدة على هذا الجهاز، وهو الرمز نفسه المستخدم للملاحظات والقرارات.</p><div class="f"><label class="fl" for="bdPin">الرمز</label><input type="password" id="bdPin" inputmode="numeric" autocomplete="off"></div></div>
+    <div class="sheet-b"><div class="f"><label class="fl" for="bdPin">الرمز</label><input type="password" id="bdPin" inputmode="numeric" autocomplete="off"></div></div>
     <div class="sheet-f"><div class="r"><button class="btn primary" data-act="bd-pin-ok">متابعة</button></div></div>`);setTimeout(()=>{const i=$('#bdPin');i&&i.focus()},30);return}
   toast('جارٍ الحفظ في ملف البيانات…');
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({pin},payload))});const j=await r.json();
@@ -1192,7 +1192,7 @@ function bdSaveLead(id){const p=S.pipeline.find(x=>x.id===id);if(!p)return;const
 const PLAN_FIELDS=[['الهدف السنوي','num'],['الربع الأول','num'],['الربع الثاني','num'],['الربع الثالث','num'],['الربع الرابع','num'],['عدد العروض','num'],['قيمة العروض','num'],['تاريخ المراجعة','date'],['شرط المراجعة الأول','num'],['شرط المراجعة الثاني: عدد العروض','num'],['شرط المراجعة الثاني: قيمة العروض','num'],['الهامش الأدنى %','num'],['حصة العميل القصوى %','num'],['العقود السنوية الدنيا','num']];
 function bdEditPlan(){MODAL={col:'__plan'};const g=k=>{const r=(S.plan||[]).find(x=>x.key===k);return r?r.value:''};
   openModal(`<div class="sheet-h"><h2>تعديل خطة 2027</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
-  <div class="sheet-b"><p class="muted sm" style="margin-top:0">القيم تُحفظ في تبويب «خطة 2027»، وتُعاد حسابات الصفحة عليها فوراً.</p>
+  <div class="sheet-b">
     <div class="fgrid">${PLAN_FIELDS.map(([k,t],i)=>`<div class="f"><label class="fl" for="pf${i}">${esc(k)}</label><input id="pf${i}" type="${t==='date'?'date':'number'}" inputmode="decimal" value="${esc(t==='date'?(ldate(g(k))||''):(lnum(g(k))==null?'':lnum(g(k))))}"></div>`).join('')}</div></div>
   <div class="sheet-f"><div class="r"><button class="btn ghost" data-act="close">إلغاء</button><button class="btn primary" data-act="plan-save">حفظ التعديلات</button></div></div>`,1)}
 function bdSavePlan(){const rows=[],patch=[];PLAN_FIELDS.forEach(([k,t],i)=>{const el=$('#pf'+i);if(!el)return;const v=el.value.trim();if(v==='')return;const cur=(S.plan||[]).find(x=>x.key===k);const curV=cur?String(cur.value).trim():'';if(String(v)===curV||(t==='num'&&lnum(curV)===+v))return;rows.push({'البند':k,'القيمة':t==='num'?+v:v});patch.push([k,v])});
@@ -1229,13 +1229,13 @@ VIEWS.bd=function(){
     body=`
     <section class="panel s12 bd-goal"><h3>${ic('flag')}الهدف<small>إيراد 2027 بدون ضريبة · ${esc(P.status)}${API?` <span class="acts"><button class="btn xs ghost" data-act="plan-edit">تعديل الخطة</button><button class="btn xs primary" data-act="plan-approve">اعتماد الخطة</button></span>`:''}</small></h3>
       <div class="pgoal">${pbox('هدف 2027',(P.target/1e6).toFixed(1),'مليون ريال','t')}${qs.map(q=>pbox(QNAME[q.split('-')[1]],(P.quarters[q]/1e6).toFixed(1),qSigned(q)?'موقَّع '+K(qSigned(q)):(qLead(q)?'فرص '+K(qLead(q)):'مليون ريال'))).join('')}</div></section>
-    <section class="panel s7"><h3>${ic('layers')}طريق الهدف<small>الهدف واحد في الحالتين، والذي يتغير خليط المشاريع. الأرقام بالمليون</small></h3>
+    <section class="panel s7"><h3>${ic('layers')}طريق الهدف<small>بالمليون ريال</small></h3>
       <h4 class="sub">إن انتهت الأحداث الحالية</h4>${sc(1)}<h4 class="sub">إن استمر الوضع الراهن</h4>${sc(2)}
       <div class="keys">${BD_MIX.map((m,j)=>`<div><i class="k${j+1}"></i>${m[0]}: ${m[3]}</div>`).join('')}</div>
       <p class="muted sm" style="margin:10px 0 0">الموقَّع حتى اليوم: ${signed?M(signed):'لا شيء بعد'}${annual?' · '+annual+' عقد سنوي':''}.</p></section>
-    <section class="panel s5"><h3>${ic('trend')}خط العروض<small>${P.proposals} عرضاً في السنة، ويُرسّى ثلثها بالقيمة</small></h3>
+    <section class="panel s5"><h3>${ic('trend')}خط العروض<small>${P.proposals} عرضاً في السنة</small></h3>
       <div class="pfun"><div class="f1"><b class="pnum">${(P.proposalsValue/1e6).toFixed(1)}</b><span>مليون عروض مقدَّمة في السنة · الآن ${sent?M(sent):'0'}</span></div><div class="f2"><b class="pnum">${(P.cond2.v/1e6).toFixed(0)}</b><span>ملايين قبل 31 مارس في ${P.cond2.n} عرضاً · الآن ${nSent} عرضاً</span></div><div class="f3"><b class="pnum">${(P.target/1e6).toFixed(1)}</b><span>مليون موقَّع ومنفَّذ · الآن ${signed?M(signed):'0'}</span></div></div></section>
-    <section class="panel s12"><h3>${ic('target')}من بيانات المنصة<small>${pr.length} مشروعاً مسجلاً · ما تقوله الأرقام الحالية</small></h3>
+    <section class="panel s12"><h3>${ic('target')}من بيانات المنصة<small>${pr.length} مشروعاً مسجلاً</small></h3>
       <div class="pgrid">
         ${pbox('قيمة المشاريع المسجلة',M(tot),valued.length+' مشروعاً بقيمة من '+pr.length)}
         ${pbox('متوسط العقد',M(avg),'الخطة تحتاج عقوداً سنوية بنحو 600 ألف')}
@@ -1244,33 +1244,33 @@ VIEWS.bd=function(){
         ${pbox('القطاع الحكومي',tot?Math.round((bySec['حكومي']||0)/tot*100)+'%':'—','الخطة تبيع للجهات مباشرة بسقف مليون للشراء المباشر')}
         ${pbox('أعلى الخدمات قيمة',topSrv.length?esc(topSrv[0][0]):'—',topSrv.slice(1).map(([k,v])=>esc(k)+' '+K(v.v)).join(' · '))}
       </div>
-      <p class="muted sm" style="margin:10px 0 0">القراءة: التغطيات الأكثر عدداً والأقل قيمة؛ الأفلام والمكتبات والحملات أعلى تذكرة. التحسينات المقترحة في «فرص التطوير» معلَّمة «مقترح» بانتظار اعتمادك.</p></section>
-    <section class="panel s7"><h3>${ic('clock')}مراجعة 31 مارس 2027<small>${nRev==null?'':nRev>=0?'بعد '+nDays(nRev):'مضت'} · الهدف لا يُخفَّض</small></h3>
+      </section>
+    <section class="panel s7"><h3>${ic('clock')}مراجعة 31 مارس 2027<small>${nRev==null?'':nRev>=0?'بعد '+nDays(nRev):'مضت'}</small></h3>
       <div class="three">${pbox('الشرط الأول',M(P.cond1),'أوامر شراء موقَّعة منها عقد سنوي · الآن '+(signed?M(signed):'0')+' و'+annual+' سنوي',c1?'ok':'')}${pbox('الشرط الثاني',P.cond2.n+' عرضاً','بقيمة '+M(P.cond2.v)+' · الآن '+nSent+' بقيمة '+(sent?M(sent):'0'),c2?'ok':'')}<div class="pbox d"><span>إن لم يتحققا</span><b>خليط الوضع الراهن</b><em>ونرفع العروض إلى 10 شهرياً حتى يونيو</em></div></div></section>
-    <section class="panel s5"><h3>${ic('check')}قواعد العمل<small>تُطبَّق على كل مشروع وكل عرض</small></h3>
+    <section class="panel s5"><h3>${ic('check')}قواعد العمل</h3>
       <div class="chips"><span>لا تنفيذ بلا أمر شراء</span><span>هامش لا يقل عن ${P.margin}%</span><span>${P.annualMin} عقد سنوي على الأقل</span><span>لا عميل فوق ${P.share}%</span></div>
-      <p class="muted sm">قنوات الدولة: «مساهمة» لموردي شركات الصندوق، و«اعتماد»، و«جدير» شهادة تأهيل من منشآت. المحتوى الدائم قبل الفعاليات: الفعاليات تتأجل، والأفلام والمكتبات لا تتأثر.</p></section>`;
+      </section>`;
   }
   else if(tabk==='sectors'){
     const est=BD_SECTORS.reduce((a,x)=>a+x.est,0),mx=Math.max(...BD_SECTORS.map(x=>x.est));
     body=`
-    <section class="panel s12"><h3>${ic('layers')}الإيراد المتوقع بالقطاع<small>تقدير مبني على خليط الخطة: عقد سنوي 600 ألف، مشروع كبير 350 ألفاً، شراء مباشر 100 ألف، متوسط 60 ألفاً · المجموع ${M(est)} مقابل هدف ${M(P.target)}</small></h3>
+    <section class="panel s12"><h3>${ic('layers')}الإيراد المتوقع بالقطاع<small>المجموع ${M(est)} مقابل هدف ${M(P.target)}</small></h3>
       <div class="hbars">${BD_SECTORS.slice().sort((a,b)=>b.est-a.est).map(x=>`<div class="hrow"><span class="hl">${esc(x.t)}<small>${esc(x.mix)}</small></span><div class="hb"><i style="width:${Math.round(x.est/mx*100)}%"></i></div><b class="pnum">${K(x.est)}</b></div>`).join('')}</div></section>
-    <section class="panel s12"><h3>${ic('target')}القطاعات<small>ثلاثة أساسية نبدأ بها في يناير، وأربعة تُفتح بالتدريج، والتعليم عبر ملف الشراء المباشر</small></h3>
+    <section class="panel s12"><h3>${ic('target')}القطاعات</h3>
       <div class="ptw"><table><thead><tr><th>القطاع وأولوية الدولة</th><th>الجهات</th><th>ما نقدمه</th><th>مواعيد 2027</th><th>القناة</th><th>التقدير</th></tr></thead><tbody>
       ${['أساسية','تدريجية','ملف الشراء المباشر'].map(g=>`<tr class="g"><td colspan="6">${g}</td></tr>`+BD_SECTORS.filter(x=>x.pri===g).map(x=>`<tr><td><b>${esc(x.t)}</b><br><small>${esc(x.why||'')}</small></td><td>${esc(x.who)}</td><td>${esc(x.offer)}</td><td>${x.ev.map(e=>`<div><b dir="ltr">${esc(e[0])}</b> ${esc(e[1])}</div>`).join('')}</td><td>${esc(x.ch)}</td><td class="n"><b class="pnum">${K(x.est)}</b></td></tr>`).join('')).join('')}
       </tbody></table></div>
-      <p class="muted sm" style="margin:10px 0 0">العملاء السابقون يُسترجعون أولاً بعقود سنوية، وعودتهم زيادة فوق الهدف. نبتعد عن المشاريع العملاقة المعاد جدولتها، والسياحة الفاخرة، والترفيه والرياضة ذات الجمهور الدولي في النصف الأول.</p></section>`;
+      </section>`;
   }
   else if(tabk==='leads'){
     const byQ={};leads.forEach(p=>{byQ[p.quarter||'—']=(byQ[p.quarter||'—']||0)+(+p.value||0)});
     const sugg=S.opps.filter(o=>o.suggested).slice().sort((a,b)=>oppScore(b)-oppScore(a));
     const card=p=>`<div class="pbox lead"><div class="lh"><span>${esc(p.agency||'')}</span>${pill(p.ctype||'—','plain')}</div><b>${esc(p.title)}</b><div class="lm"><b class="pnum">${p.value?K(p.value):'—'}</b><small>${esc(qLabel(p.quarter)||'—')} · ${esc(p.src||'')}</small></div>${p.notes?`<p>${esc(p.notes)}</p>`:''}${(p.board||p.fin||p.rel||p.approval)?`<div class="rev">${p.board?`<div><b>قرار المجلس:</b> ${esc(p.board)}</div>`:''}${p.fin?`<div><b>المراجعة المالية:</b> ${esc(p.fin)}</div>`:''}${p.rel?`<div><b>مراجعة العلاقات:</b> ${esc(p.rel)}</div>`:''}${p.approval?`<div><b>الاعتماد النهائي:</b> ${esc(p.approval)}</div>`:''}</div>`:''}${API?`<div class="acts"><button class="btn xs primary" data-act="pl-status" data-id="${esc(p.id)}" data-v="مسودة">نتقدم</button><button class="btn xs ghost" data-act="pl-edit" data-id="${esc(p.id)}">تعديل</button><button class="btn xs ghost" data-act="pl-status" data-id="${esc(p.id)}" data-v="مستبعد">مستبعد</button></div>`:''}</div>`;
     body=`
-    <section class="panel s12"><h3>${ic('trend')}الفرص التجارية 2027<small>${leads.length} فرصة بقيمة تقديرية ${M(leadV)} مقابل هدف ${M(P.target)} · القيم تقدير من خليط الخطة، والقرار لك: «نتقدم» يحوّلها إلى مسودة عرض</small></h3>
+    <section class="panel s12"><h3>${ic('trend')}الفرص التجارية 2027<small>${leads.length} فرصة بقيمة ${M(leadV)} مقابل هدف ${M(P.target)}</small></h3>
       <div class="pgoal">${pbox('مجموع الفرص',(leadV/1e6).toFixed(2),'مليون ريال تقديرياً','t')}${Object.keys(P.quarters).map(q=>pbox(QNAME[q.split('-')[1]],((byQ[q]||0)/1e6).toFixed(2),'الهدف '+(P.quarters[q]/1e6).toFixed(1)+' مليون')).join('')}</div>
       ${leads.length?`<div class="leads">${leads.slice().sort((a,b)=>String(a.quarter).localeCompare(String(b.quarter))||(+b.value||0)-(+a.value||0)).map(card).join('')}</div>`:empty('trend','لا فرص بعد','أضف صفوفاً بحالة «فرصة» في تبويب «خط العروض 2027».')}</section>
-    <section class="panel s12"><h3>${ic('alert')}فرص التحسين والتطوير<small>${sugg.length} مقترحاً بانتظار الاعتماد في «فرص التطوير»</small></h3>
+    <section class="panel s12"><h3>${ic('alert')}فرص التحسين والتطوير<small>${sugg.length} مقترحاً بانتظار الاعتماد</small></h3>
       ${sugg.length?`<ul class="vlist">${sugg.slice(0,10).map(o=>`<li><div><b>${esc(o.title)}</b>${o.desc?` · <span class="muted">${esc(o.desc)}</span>`:''}${API?`<span class="acts"><button class="btn xs primary" data-act="op-status" data-id="${esc(o.id)}" data-v="معتمدة">اعتماد</button><button class="btn xs ghost" data-act="op-status" data-id="${esc(o.id)}" data-v="مؤجلة">تأجيل</button></span>`:''}</div></li>`).join('')}</ul>`:'<p class="muted sm">لا مقترحات.</p>'}
       <p style="margin:10px 0 0"><button class="btn ghost" data-act="go" data-v="opps">افتح فرص التطوير</button></p></section>`;
   }
@@ -1289,7 +1289,7 @@ VIEWS.bd=function(){
     body=`
     <section class="panel s12"><h3>${ic('target')}رادار المنافسات<small><span class="seg">${segB('open','المفتوحة')}${segB('plan','داخل الخطة')}${segB('decide','للقرار')}${segB('go','نتقدم')}${segB('out','مستبعد')}${segB('closed','انتهت')}${segB('all','الكل')}</span></small></h3>
       ${list.length?`<div class="boardwrap"><table class="tbl radar"><thead><tr><th>الجهة والمنافسة</th><th>النوع</th><th>آخر موعد</th><th>المتبقي</th><th>المدة</th><th>الكراسة</th><th>الضمان</th><th>حسب الخطة</th><th>الحالة</th>${API?'<th>القرار</th>':''}</tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:empty('target','لا منافسات هنا','غيّر الفلتر، أو اطلب تحديث الرادار.')}
-      <p class="muted sm" style="margin:10px 0 0">المصدر: اعتماد وتندرز أليرتس وبحث الجهات. الكراسة بالريال من صفحة التفاصيل. الجمعة والسبت بلا متابعة، فالموعد الفعلي هو الخميس قبلهما. آخر تحديث للرادار: <span dir="ltr">${lastUpd?new Date(lastUpd).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—'}</span>.</p></section>`;
+      </section>`;
   }
   else if(tabk==='pipe'){
     const stages=[['lead','فرصة'],['draft','مسودة'],['sent','مقدَّم'],['signed','موقَّع'],['billed','مفوتر'],['paid','محصَّل']];
@@ -1297,9 +1297,9 @@ VIEWS.bd=function(){
     const pipe=S.pipeline.filter(p=>p.status!=='lead').sort((a,b)=>String(a.quarter||'z').localeCompare(String(b.quarter||'z')));
     const prow=p=>`<tr><td><b>${esc(p.agency||'')}</b><span class="rt">${esc(p.title)}</span>${p.notes?`<span class="muted sm rr">${esc(p.notes)}</span>`:''}</td><td>${esc(p.ctype||'—')}</td><td class="n">${p.value?sar(p.value):'—'}</td><td>${esc(qLabel(p.quarter)||'—')}</td><td>${pill(...(PSTAT2[p.status]||PSTAT2.draft))}</td><td class="n nowrap" dir="ltr">${p.sentAt?esc(fmtD(p.sentAt,{day:'numeric',month:'short',year:'numeric'})):'—'}</td><td>${p.owner&&pName(p.owner)?esc(pName(p.owner)):'—'}</td>${API?`<td><select class="sel" data-plsel="${esc(p.id)}">${Object.entries(PSTAT2).filter(([k])=>k!=='lead').map(([k,v])=>`<option value="${esc(v[0])}" ${p.status===k?'selected':''}>${esc(v[0])}</option>`).join('')}</select></td>`:''}</tr>`;
     body=`
-    <section class="panel s12"><h3>${ic('coins')}مسار العروض<small>من الفرصة إلى التحصيل · بالعدد والقيمة</small></h3>
+    <section class="panel s12"><h3>${ic('coins')}مسار العروض</h3>
       <div class="stages">${stages.map(([k,t],i)=>`<div class="st ${i>=3?'on':''}"><span>${t}</span><b class="pnum">${sn(k)}</b><small>${sv(k)?M(sv(k)):'—'}</small></div>`).join('')}</div></section>
-    <section class="panel s12"><h3>${ic('coins')}خط العروض 2027<small>${pipe.length} عرضاً · الفرص في تبويب «الفرص»</small></h3>
+    <section class="panel s12"><h3>${ic('coins')}خط العروض 2027<small>${pipe.length} عرضاً</small></h3>
       ${pipe.length?`<div class="boardwrap"><table class="tbl"><thead><tr><th>الجهة والعرض</th><th>نوع العقد</th><th>القيمة</th><th>الربع</th><th>الحالة</th><th>تاريخ التقديم</th><th>المسؤول</th>${API?'<th>تغيير الحالة</th>':''}</tr></thead><tbody>${pipe.map(prow).join('')}</tbody></table></div>`:empty('coins','لا عروض بعد','قرار «نتقدم» على منافسة أو فرصة يفتح مسودة عرض هنا.')}</section>`;
   }
   else if(tabk==='cal'){
@@ -1307,13 +1307,13 @@ VIEWS.bd=function(){
     const nowPct=(()=>{const d=new Date();if(d.getFullYear()!==2027)return null;const a=new Date(2027,0,1),b=new Date(2028,0,1);return (d-a)/(b-a)*100})();
     const up=S.radar.filter(r=>bdOpen(r)).slice().sort((a,b)=>(pd(a.due)||0)-(pd(b.due)||0)).slice(0,8);
     body=`
-    <section class="panel s12"><h3>${ic('clock')}سنة 2027 على شريط واحد<small>مواسم الذروة والهدوء للمؤتمرات والفعاليات</small></h3>
+    <section class="panel s12"><h3>${ic('clock')}سنة 2027 على شريط واحد</h3>
       <div class="months">${months.map((m,i)=>`<span data-n="${i+1}">${m}</span>`).join('')}</div>
       <div class="strip">${BD_SEASONS.map(x=>`<i class="${x[0]}" style="inset-inline-start:${x[1]}%;width:${x[2]}%"><span>${x[3]}</span></i>`).join('')}${nowPct!=null?`<em class="now" style="inset-inline-start:${nowPct.toFixed(1)}%"></em>`:''}</div>
       <div class="leg"><div><b>ذروة الفعاليات:</b> 10 يناير – 6 فبراير، 14 مارس – 6 مايو، 5–23 سبتمبر، 3 أكتوبر – 16 ديسمبر</div><div><b>نشاط متوسط:</b> 23 مايو – 24 يونيو</div><div><b>هدوء المؤتمرات:</b> رمضان والعيد 8 فبراير – 13 مارس، الحج 7–22 مايو، الصيف 25 يونيو – 21 أغسطس</div></div></section>
-    <section class="panel s12"><h3>${ic('flag')}الأرباع<small>هدف كل ربع بالألف ريال، وأهم مواعيده</small></h3>
+    <section class="panel s12"><h3>${ic('flag')}الأرباع<small>بالألف ريال</small></h3>
       <div class="pq">${BD_Q.map(q=>`<div class="pbox"><span>${q[0]}</span><b class="pnum">${NF.format(q[1])}</b><ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="r">${esc(q[3])}</div></div>`).join('')}</div></section>
-    <section class="panel s12"><h3>${ic('alert')}أقرب المواعيد في الرادار<small>منافسات مفتوحة لم تُحسم</small></h3>
+    <section class="panel s12"><h3>${ic('alert')}أقرب المواعيد في الرادار</h3>
       ${up.length?`<ul class="vlist">${up.map(r=>`<li><b dir="ltr" style="display:inline-block;min-width:150px">${esc(dueTxt(r))}</b> ${esc(r.agency)} · ${esc(r.title)} ${pill(...(RCLS[r.cls]||RCLS.decide))}</li>`).join('')}</ul>`:'<p class="muted sm">لا مواعيد مفتوحة.</p>'}</section>`;
   }
   return `${head('تطوير الأعمال','خطة 2027 · الفرص · الرادار','شريك المحتوى والتوثيق للجهات التي تنفذ أولويات الرؤية، ونبيع لها مباشرة. القرار على كل فرصة ومنافسة لمدير المشاريع.')}
@@ -1382,12 +1382,10 @@ VIEWS.status=function(){
     <div class="hero-main">
       <div class="eyebrow">غرفة القيادة · ${esc(todayEn())}</div>
       <h1>${hr<12?'صباح الخير':'مساء الخير'}${nm?'، '+esc(nm):''}</h1>
-      <p class="lead">القرار قبل التفاصيل: أرقام حية من ملف البيانات، ما يحتاج تدخّلك اليوم، وما ينتظر اعتمادك.</p>
     </div>
     <div class="health">
       ${ring(h.score,scoreCls(h.score),1,'مؤشر الصحة')}
-      <div class="health-t"><strong>${esc(h.label)}</strong><span>${h.rated} من ${h.total} محاور قيّمتها لجنة المراجعة</span>
-      <span class="muted sm">مستقر 100 · يحتاج متابعة 60 · حرج 25</span></div>
+      <div class="health-t"><strong>${esc(h.label)}</strong><span>${h.rated} من ${h.total} محاور قيّمتها لجنة المراجعة</span></div>
     </div>
   </section>
   <section class="six">
@@ -1399,13 +1397,13 @@ VIEWS.status=function(){
     ${pbox('الطاقة (متعاقدون)',contract,perm+' دائم · '+days+' يوم عمل مسجّل')}
   </section>
   <div class="grid">
-    <section class="panel s7"><h3>${ic('alert')}تنبيهات اليوم<small>${al.length} بنداً · من الأرقام والتواريخ</small></h3>
+    <section class="panel s7"><h3>${ic('alert')}تنبيهات اليوم<small>${al.length} بنداً</small></h3>
       ${al.length?`<ul class="list">${al.slice(0,7).map(x=>`<li><span class="kind">${esc(x.k)}</span><span>${aBtn(x)}<span class="ls ${x.c}">${esc(x.why)}</span></span></li>`).join('')}</ul>`:empty('tick','لا تنبيهات','الأرقام والمواعيد كلها ضمن القواعد.')}
     </section>
     <section class="panel s5"><h3>${ic('gavel')}بانتظار قرارك</h3>
       ${dec.length?`<ul class="conds">${dec.map(([n,t,em,v])=>`<li><span class="tick"></span><div><b>${n}</b> ${esc(t)}${em?`<small>${esc(em)}</small>`:''}</div><span class="r">${go(v,'افتح')}</span></li>`).join('')}</ul>`:empty('tick','لا شيء معلّق','كل البنود اعتُمدت أو أُجّلت.')}
     </section>
-    <section class="panel s12"><h3>${ic('target')}المراجعة التنفيذية<small>القوة تُحسب من الأرقام؛ الضعف والفرص والمخاطر من ملف البيانات وتُعتمد من صفحاتها</small></h3>
+    <section class="panel s12"><h3>${ic('target')}المراجعة التنفيذية</h3>
       <div class="swot">
         ${col('القوة',str.length,'',str.slice(0,5).map(esc),'لا نقاط قوة محسوبة بعد')}
         ${col('الضعف',weak.length,'weak',weak.slice(0,5).map(w=>esc(w.title)+' '+pill(sev(w)[0],sev(w)[1])),'لا نقاط ضعف مفتوحة')}
@@ -1413,16 +1411,15 @@ VIEWS.status=function(){
         ${col('المخاطر',risks.length,'weak',risks.slice(0,5).map(w=>esc(String(w.title).replace(/^خطر:\s*/,''))+' '+pill(sev(w)[0],sev(w)[1])),'لا مخاطر مرصودة')}
       </div>
     </section>
-    <section class="panel s12"><h3>${ic('pulse')}مؤشرات لجنة المراجعة<small>${CAN_WRITE?'اضغط على أي محور لتحديث تقييمه':'التقييم من ملف البيانات'}</small></h3>
+    <section class="panel s12"><h3>${ic('pulse')}مؤشرات لجنة المراجعة</h3>
       ${areas.length?`<div class="areas">${areas.map(a=>{const st=ASTAT[a.status]||ASTAT.none;return `<button class="area" data-act="edit" data-col="areas" data-id="${esc(a.id)}">
         <span class="area-h"><span class="area-n">${esc(a.name)}</span>${pill(st[0],st[1])}</span>
         <span class="area-note">${esc(a.note||'لم تُضف ملاحظة بعد.')}</span>
         <span class="area-f"><span class="trend ${esc(a.trend||'')}">${esc(TREND[a.trend]||'')}</span><span>${a.status&&a.status!=='none'?rel(a.updatedAt):'بانتظار التقييم'}</span></span></button>`}).join('')}</div>`
       :empty('pulse','لا توجد محاور بعد','أضف محاور مثل المبيعات والتشغيل والمالية، ثم قيّم كل محور.','areas','إضافة محور')}
     </section>
-    <section class="panel s7"><h3>${ic('flag')}الخطة مقابل الواقع<small>خطة 2027 المعتمدة مقابل ما في ملف البيانات</small></h3>
+    <section class="panel s7"><h3>${ic('flag')}الخطة مقابل الواقع</h3>
       <div class="hbars">${vs.map(([l,a,t,txt,bad,inv])=>{const w=t?Math.min(100,a/t*100):0;return `<div class="hrow"><span class="hl">${esc(l)}<small>${esc(txt)}</small></span><span class="hb"><i style="width:${w.toFixed(0)}%${bad?';background:var(--bad)':(inv?';background:var(--ok)':(w>=100?';background:var(--ok)':''))}"></i></span><span class="num ${bad?'bad':''}">${pc(w)}</span></div>`}).join('')}</div>
-      <p class="muted sm" style="margin:8px 0 0">${go('bd','تعديل الخطة أو اعتمادها من صفحة تطوير الأعمال')}</p>
     </section>
     <section class="panel s5"><h3>${ic('cal')}المواعيد الحاكمة</h3>
       ${up.length?`<ul class="list">${up.slice(0,7).map(x=>{const di=dueInfo(x.d);return `<li><span class="kind">${esc(x.k)}</span>${x.col?`<button class="lt" data-act="edit" data-col="${x.col}" data-id="${esc(x.id)}">${esc(x.t)}</button>`:`<button class="lt" data-act="go" data-v="${x.v}">${esc(x.t)}</button>`}<span class="due ${di.c}">${esc(di.t)}</span></li>`}).join('')}</ul>`
@@ -1467,18 +1464,18 @@ VIEWS.team=function(){
   <div class="grid">
     <section class="panel s6"><h3>${ic('users')}الموظفون الدائمون<small>${perm.length} موظفاً</small></h3>
       ${perm.length?perm.map(srow).join(''):empty('users','لا موظفين دائمين بعد','أضف الموظفين على رأس العمل مع رواتبهم الشهرية.','staff','موظف جديد')}</section>
-    <section class="panel s6"><h3>${ic('clock')}موظفو العقود<small>مرتّبون حسب أقرب نهاية عقد</small></h3>
+    <section class="panel s6"><h3>${ic('clock')}موظفو العقود</h3>
       ${con.length?con.map(srow).join(''):empty('users','لا موظفي عقود بعد','أضف المتعاونين بعقود مع أجرهم اليومي وتاريخ نهاية العقد.','staff','موظف جديد')}</section>
-    <section class="panel s12"><h3>${ic('target')}الطاقات المطلوبة مقابل المتوفر<small>مجموع الأعداد في المشاريع الجارية، دون مراعاة تزامن التواريخ</small></h3>
+    <section class="panel s12"><h3>${ic('target')}الطاقات المطلوبة مقابل المتوفر</h3>
       ${roles.length?`<div class="boardwrap"><table class="tbl"><thead><tr><th>الدور</th><th>مطلوب</th><th>دائمون متوفرون</th><th>عقود متوفرة</th><th>الفجوة</th></tr></thead><tbody>${roles.map(x=>`<tr><td><b>${esc(x.r)}</b></td>${n(x.n)}${n(x.pa)}${n(x.ca)}<td>${x.gap>0?pill('ينقص '+x.gap,'bad'):pill('مغطّى','ok')}</td></tr>`).join('')}</tbody></table></div>`
-      :'<p class="muted sm" style="margin:0">حدّد الطاقات البشرية داخل كل مشروع جارٍ لتظهر المقارنة هنا.</p>'}</section>
+      :'<p class="muted sm" style="margin:0">لا طاقات محددة بعد.</p>'}</section>
     <section class="panel s12"><h3>${ic('coins')}ورقة تكاليف المشاريع<small><span class="seg">${segB('active','الجارية')}${segB('all','كل المشاريع')}</span></small></h3>
       ${list.length?`<div class="boardwrap"><table class="tbl cost"><thead><tr><th>المشروع</th><th>قيمة العقد</th><th>الموظفون</th><th>موظفون دائمون</th><th>موظفو عقود</th><th>المصاريف التشغيلية</th><th>المصروفات</th><th>الهامش</th></tr></thead>
       <tbody>${list.map(({p,f})=>`<tr data-act="edit" data-col="projects" data-id="${esc(p.id)}"><td><button class="tt">${esc(p.title)}</button> ${demoChip(p)}<span class="muted sm" style="display:block">${esc([p.client,stageName(p)].filter(Boolean).join(' · '))}</span></td>${n(f.value?sar(f.value):'—')}${f.has?n(f.heads)+n(sar(f.perm))+n(sar(f.contract))+n(sar(f.ops))+n('<b>'+sar(f.total)+'</b>')+`<td class="n ${marginCls(f)}">${f.margin==null?'—':sar(f.margin)+'<br><small>'+Math.round(f.pct)+'%</small>'}</td>`:`<td colspan="6" class="muted sm">لم تُحدَّد الطاقات والمصاريف بعد · اضغط لإضافتها</td>`}</tr>`).join('')}</tbody>
       ${costed.length?`<tfoot><tr><td>الإجمالي (${costed.length} مشروعاً بتكاليف)</td>${n(sar(T.value))}${n(T.heads)}${n(sar(T.perm))}${n(sar(T.contract))}${n(sar(T.ops))}${n(sar(T.total))}<td class="n ${Tpct==null?'':marginCls({pct:Tpct})}">${T.value?sar(T.value-T.total)+'<br><small>'+Math.round(Tpct)+'%</small>':'—'}</td></tr></tfoot>`:''}</table></div>
       ${bare?`<p class="muted sm" style="margin:10px 0 0">${bare} مشروعاً بلا ورقة تكاليف، ولا تدخل في الإجمالي.</p>`:''}`
       :'<p class="muted sm" style="margin:0">لا مشاريع في هذا العرض.</p>'}
-      <p class="muted sm" style="margin:10px 0 0">تكلفة الموظف الدائم اليومية = الراتب الشهري ÷ ${WORKDAYS} يوم عمل. المصروفات = تكلفة الموظفين المسندين (الأيام × أجر اليوم لكل شخص) + المصاريف التشغيلية الأخرى.</p></section>
+      </section>
   </div>`;
 };
 function openProject(id){UI.page='project';UI.pid=id;UI.ptitle=(S.projects.find(x=>x.id===id)||{}).title||'';saveUI();try{history.replaceState(null,'','#project')}catch(_){}if(!$('#modal').hidden)closeModal();render();window.scrollTo({top:0})}
@@ -1509,9 +1506,9 @@ VIEWS.project=function(){
   ${used!=null?`<div class="panel budget"><div class="bh"><b>المصروفات من قيمة العقد</b><span class="${used>100?'bad':used>85?'warn':'ok'}">${Math.round(used)}%</span></div><div class="prog ${used>100?'bad':used>85?'warn':'ok'}"><i style="width:${Math.min(100,used).toFixed(0)}%"></i></div><p class="muted sm">${used>100?'المصروفات تجاوزت قيمة العقد بـ '+sar(f.total-f.value):'المتبقي من قيمة العقد '+sar(f.value-f.total)}</p></div>`:''}
   <div class="grid" style="margin-top:16px">
     <section class="panel s7"><h3>${ic('check')}مهام المشروع<small>${open.length} مفتوحة${over.length?' · <span style="color:var(--bad)">'+over.length+' متأخرة</span>':''}</small></h3>
-      ${ts.length?`<div class="ptasks">${ts.map(trow).join('')}</div>`:'<p class="muted sm" style="margin:0">لا مهام مرتبطة بعد. في ورقة «المهام» اختر اسم هذا المشروع في عمود «المشروع».</p>'}</section>
+      ${ts.length?`<div class="ptasks">${ts.map(trow).join('')}</div>`:'<p class="muted sm" style="margin:0">لا مهام مرتبطة بعد.</p>'}</section>
     <section class="panel s5"><h3>${ic('users')}الفريق<small>${f.heads||0} فرداً</small></h3>
-      ${(p.team||[]).length?teamHtml(p.team):'<p class="muted sm" style="margin:0">لم تُحدَّد الطاقات بعد في ورقة «طاقم المشاريع».</p>'}
+      ${(p.team||[]).length?teamHtml(p.team):'<p class="muted sm" style="margin:0">لم تُحدَّد الطاقات بعد.</p>'}
       ${linkChips(p)?`<h3 style="margin-top:16px">${ic('link')}الملفات</h3>${linkChips(p)}`:''}</section>
     <section class="panel s7"><h3>${ic('edit')}الملاحظات<small>${ns.length}</small></h3>
       ${ns.length?`<ul class="notes">${ns.map(n=>noteItem(n,false)).join('')}</ul>`:'<p class="muted sm" style="margin:0">لا ملاحظات بعد.</p>'}</section>
@@ -1698,7 +1695,7 @@ function openView(col,id){
     return v?esc(v):''};
   const rows=sc.f.map(fd=>{const h=val(fd);return h?`<div class="vrow ${fd.full?'full':''}"><span>${esc(fd.l)}</span><div>${h}</div></div>`:''}).join('');
   openModal(`<div class="sheet-h"><h2>${esc(x.title||x.name)}</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
-    <div class="sheet-b"><div class="vgrid">${rows}</div>${col==='projects'?(()=>{const ns=S.notes.filter(n=>n.project===x.id);return `<section class="pnotes"><h3 class="ph3">${ic('edit')}ملاحظات وقرارات (${ns.length})${API?`<small><button class="btn xs primary" data-act="compose" data-id="${esc(x.id)}">${ic('plus')}ملاحظة أو قرار</button></small>`:''}</h3>${ns.length?`<ul class="notes">${ns.map(n=>noteItem(n,false)).join('')}</ul>`:'<p class="muted sm" style="margin:0">لا ملاحظات على هذا المشروع بعد.</p>'}</section>`})():''}<p class="muted sm" style="margin:16px 0 0">للتعديل: عدّل الصف في ملف Google Sheets، ويظهر هنا خلال دقائق.${x.updatedAt?' آخر تغيير على هذا البند '+esc(rel(x.updatedAt))+'.':''}</p></div>
+    <div class="sheet-b"><div class="vgrid">${rows}</div>${col==='projects'?(()=>{const ns=S.notes.filter(n=>n.project===x.id);return `<section class="pnotes"><h3 class="ph3">${ic('edit')}ملاحظات وقرارات (${ns.length})${API?`<small><button class="btn xs primary" data-act="compose" data-id="${esc(x.id)}">${ic('plus')}ملاحظة أو قرار</button></small>`:''}</h3>${ns.length?`<ul class="notes">${ns.map(n=>noteItem(n,false)).join('')}</ul>`:'<p class="muted sm" style="margin:0">لا ملاحظات على هذا المشروع بعد.</p>'}</section>`})():''}<p class="muted sm" style="margin:16px 0 0">${x.updatedAt?'آخر تغيير '+esc(rel(x.updatedAt))+'.':''}</p></div>
     <div class="sheet-f"><div class="r"><button class="btn primary" data-act="close">إغلاق</button></div></div>`,col==='projects');
 }
 function openForm(col,id,back){
@@ -1755,7 +1752,7 @@ async function deleteItem(btn){
 function openPartners(){
   MODAL={col:'__partners'};
   openModal(`<div class="sheet-h"><h2>شركاء ذا مومنت</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
-    <div class="sheet-b"><p class="muted sm" style="margin:0 0 12px">الشركاء ثلاثة فقط: يتخذون القرارات ويتابعون العمل، وأحدهم الشريك الرئيسي المفوّض (يُحدَّد واحد فقط). الموظفون الدائمون وموظفو العقود في قسم «الفريق والتكاليف».</p>
+    <div class="sheet-b">
     ${S.partners.length?partnersSorted().map(p=>`<div class="prow"><span class="gav">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b> ${p.main?'<span class="pill acc plain">الشريك الرئيسي المفوّض</span>':''} ${demoChip(p)}<br><span class="muted sm">${esc(p.role||'شريك')} · ${S.tasks.filter(t=>t.owner===p.id&&!isDone(t)).length} مهام مفتوحة · ${S.projects.filter(x=>x.owner===p.id&&!projDone(x)).length} مشاريع جارية</span></span><button class="icon-btn sm" data-w data-act="edit-p" data-id="${esc(p.id)}" aria-label="تعديل">${ic('edit')}</button></div>`).join(''):empty('users','لم يُضف أي شريك بعد','أضف أسماء الشركاء وملف كل منهم لتبدأ بإسناد المهام.')}</div>
     <div class="sheet-f"><div class="r">${S.partners.length>=MAX_PARTNERS?'<span class="muted sm">اكتمل عدد الشركاء (3)</span>':''}<button class="btn ghost" data-act="go" data-v="team">الموظفون</button>${S.partners.length<MAX_PARTNERS?`<button class="btn primary" data-w data-act="add-p">${ic('plus')}إضافة شريك</button>`:''}</div></div>`);
 }
@@ -1789,7 +1786,7 @@ function openReport(){
     <div class="sheet-b rep">
       <div class="rk"><div><b>${h.score==null?'—':Math.round(h.score)+'%'}</b><span>مؤشر الصحة</span></div><div><b>${activeProjects().length}</b><span>مشاريع جارية</span></div><div><b>${ot.length}</b><span>مهام مفتوحة</span></div><div><b>${ot.filter(isOver).length}</b><span>متأخرة</span></div><div><b>${needsDecision().length}</b><span>تحتاج تدخّلاً</span></div></div>
       ${sec('يحتاج تدخّل الشركاء',nd)}${sec('أولى الفرص',topO)}${sec('أبرز نقاط الضعف',topW)}
-      <div><h3>نص جاهز للمشاركة</h3><textarea id="repTxt" readonly>${esc(txt)}</textarea><p class="muted sm" style="margin:6px 0 0">انسخه وأرسله في مجموعة الشركاء قبل الاجتماع.</p></div>
+      <div><h3>نص جاهز للمشاركة</h3><textarea id="repTxt" readonly>${esc(txt)}</textarea></div>
     </div>
     <div class="sheet-f"><div class="r"><button class="btn ghost" data-act="close">إغلاق</button><button class="btn primary" data-act="copy">${ic('copy')}نسخ الملخص</button></div></div>`,1);
 }
@@ -1853,7 +1850,7 @@ function openHelp(){
     </section>
     <section><h3><span class="n">6</span>الخصوصية</h3>
       <p>يظهر في هذا الموقع: المشاريع والمهام والقرارات، ومن يعمل على كل مشروع، ولكل مشروع عدد الأفراد والمصروفات والهامش فقط. الأوراق الحمراء في الملف لا تُنشر: الرواتب، والأجور اليومية، وبنود المصاريف، وأسماء الموردين.</p>
-      <p class="muted sm">أي شخص يملك رابط هذا الموقع يستطيع فتحه، فشاركه مع الشركاء فقط.</p>
+      
     </section>
   </div>
   <div class="sheet-f"><div class="r"><button class="btn primary" data-act="close">فهمت</button></div></div>`,1);
