@@ -1165,10 +1165,12 @@ const PENDING=[];let BD_NEXT=null;
 function bdPending(col,match,patch,add){PENDING.push({col,match,patch,add,ts:Date.now()});applyPending()}
 function applyPending(){const cut=Date.now()-15*60000;PENDING.filter(x=>x.ts>cut).forEach(p=>{if(p.add&&!(S[p.col]||[]).some(p.match))S[p.col].push(p.add);(S[p.col]||[]).forEach(x=>{if(p.match(x))Object.assign(x,p.patch)})})}
 async function bdPost(payload,onOk){
-  const pin=lsGet('tm-pin');
-  if(!pin){BD_NEXT={payload,onOk};openModal(`<div class="sheet-h"><h2>رمز الكتابة</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
-    <div class="sheet-b"><div class="f"><label class="fl" for="bdPin">الرمز</label><input type="password" id="bdPin" inputmode="numeric" autocomplete="off"></div></div>
-    <div class="sheet-f"><div class="r"><button class="btn primary" data-act="bd-pin-ok">متابعة</button></div></div>`);setTimeout(()=>{const i=$('#bdPin');i&&i.focus()},30);return}
+  const pin=lsGet('tm-pin'),me=lsGet('tm-me');
+  if(!pin||!me){BD_NEXT={payload,onOk};const ppl=partnersSorted().map(x=>[x.name,x.name+' · شريك']).concat(S.staff.filter(x=>x.active!=='no').map(x=>[x.name,x.name+(x.title?' · '+x.title:'')]));
+    openModal(`<div class="sheet-h"><h2>${pin?'اسمك':'اسمك ورمز الكتابة'}</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
+    <div class="sheet-b"><div class="f"><label class="fl" for="bdMe">الاسم</label><select id="bdMe"><option value="">اختر اسمك</option>${ppl.map(([v,t])=>`<option value="${esc(v)}" ${me===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+    ${pin?'':`<div class="f"><label class="fl" for="bdPin">الرمز</label><input type="password" id="bdPin" inputmode="numeric" autocomplete="off"></div>`}</div>
+    <div class="sheet-f"><div class="r"><button class="btn primary" data-act="bd-pin-ok">متابعة</button></div></div>`);setTimeout(()=>{const i=$(me?'#bdPin':'#bdMe')||$('#bdPin');i&&i.focus()},30);return}
   toast('جارٍ الحفظ في ملف البيانات…');
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({pin},payload))});const j=await r.json();
     if(!j.ok){if(j.code==='pin'){lsDel('tm-pin');toast('رمز الكتابة غير صحيح',1);return bdPost(payload,onOk)}toast(j.error||'لم يُحفظ',1);return}
@@ -1183,7 +1185,7 @@ function bdRadarStatus(ref,status){const r=S.radar.find(x=>x.ref===ref);if(!r)re
 function bdPipeStatus(id,status){const p=S.pipeline.find(x=>x.id===id);if(!p)return;const stamp=status==='مسودة'?'أُقرّ المضي · '+bdBy()+' · '+bdStamp():(status==='مستبعد'?'مستبعد · '+bdBy()+' · '+bdStamp():'');
   bdPost({kind:'rows',sheet:'خط العروض 2027',key:'العرض',force:true,rows:[Object.assign({'العرض':p.title,'الحالة':status},stamp?{'الاعتماد النهائي':stamp}:{})]},()=>bdPending('pipeline',x=>x.id===id,{status:L_.pstat2[status]||p.status}))}
 function bdOppStatus(id,status){const o=S.opps.find(x=>x.id===id);if(!o)return;
-  bdPost({kind:'rows',sheet:'الفرص',key:'الفرصة',force:true,rows:[{'الفرصة':o.title,'الحالة':status,'مقترح':'لا'}]},()=>bdPending('opps',x=>x.id===id,{status:L_.ostat[status]||o.status,suggested:false}))}
+  bdPost({kind:'rows',sheet:'الفرص',key:'الفرصة',force:true,rows:[{'الفرصة':o.title,'الحالة':status,'مقترح':'لا','المتبنّي':bdBy()}]},()=>bdPending('opps',x=>x.id===id,{status:L_.ostat[status]||o.status,suggested:false,owner:meId()||o.owner}))}
 function bdEditLead(id){const p=S.pipeline.find(x=>x.id===id);if(!p)return;MODAL={col:'__lead',id};
   const opt=(arr,cur)=>arr.map(v=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(v)}</option>`).join('');
   openModal(`<div class="sheet-h"><h2>تعديل الفرصة</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ic('x')}</button></div>
@@ -1442,7 +1444,8 @@ function fixPage(){const sp=SPAGES.some(p=>p.k===UI.page),fp=PAGES.some(p=>p.k==
   if(simple()&&!sp&&UI.page!=='project')UI.page='follow';if(!simple()&&!fp)UI.page='status'}
 function toggleMode(){lsSet('tm-mode',simple()?'full':'simple');UI.page=simple()?'follow':'status';saveUI();try{history.replaceState(null,'','#'+UI.page)}catch(_){}render();window.scrollTo({top:0})}
 const sGo=(v,t,cls)=>`<button class="btn ${cls||'xs ghost'}" data-act="go" data-v="${v}">${t}</button>`;
-function sRow(col,id,sheet,key,title,status,patch){bdPost({kind:'rows',sheet,key,force:true,rows:[{[key]:title,'الحالة':status}]},()=>bdPending(col,x=>x.id===id,patch))}
+const meId=()=>{const p=S.partners.concat(S.staff).find(x=>x.name===bdBy());return p?p.id:''};
+function sRow(col,id,sheet,key,title,status,patch){bdPost({kind:'rows',sheet,key,force:true,rows:[{[key]:title,'الحالة':status,'المسؤول':bdBy()}]},()=>bdPending(col,x=>x.id===id,Object.assign({owner:meId()||undefined},patch)))}
 function wkStatus(id,v){const w=S.weak.find(x=>x.id===id);if(!w)return;const k=Object.keys(WSTAT).find(k=>WSTAT[k][0]===v)||w.status;sRow('weak',id,'نقاط الضعف','نقطة الضعف',w.title,v,{status:k})}
 function pnStatus(id,v){const p=S.plans.find(x=>x.id===id);if(!p)return;const k=Object.keys(PSTAT).find(k=>PSTAT[k][0]===v)||p.status;sRow('plans',id,'الخطط','الخطة',p.title,v,{status:k})}
 const acts=(...b)=>`<span class="acts">${b.map(([act,v,t,cls,extra])=>`<button class="btn xs ${cls||'ghost'}" data-act="${act}" data-v="${v}" ${extra||''}>${t}</button>`).join('')}</span>`;
@@ -2014,7 +2017,8 @@ document.addEventListener('click',async e=>{
     case 'cmp':UI.cmpA=id;UI.page='compare';saveUI();try{history.replaceState(null,'','#compare')}catch(_){}render();window.scrollTo({top:0});break;
     case 'wk-status':wkStatus(id,el.dataset.v);break;
     case 'pn-status':pnStatus(id,el.dataset.v);break;
-    case 'bd-pin-ok':{const v=($('#bdPin')||{}).value||'';if(!v.trim()){toast('اكتب الرمز',1);break}lsSet('tm-pin',v.trim());closeModal();if(BD_NEXT){const n=BD_NEXT;BD_NEXT=null;bdPost(n.payload,n.onOk)}break}
+    case 'bd-pin-ok':{const nm=($('#bdMe')||{}).value||'';if(!nm){toast('اختر اسمك',1);break}const pi=$('#bdPin');const v=pi?pi.value||'':lsGet('tm-pin');if(!v.trim()){toast('اكتب الرمز',1);break}
+      lsSet('tm-pin',v.trim());lsSet('tm-me',nm);lsSet('tm-author',nm);if(!lsGet('tm-read-'+nm))lsSet('tm-read-'+nm,String(Date.now()));closeModal();if(BD_NEXT){const n=BD_NEXT;BD_NEXT=null;bdPost(n.payload,n.onOk)}break}
     case 'rd-status':bdRadarStatus(el.dataset.ref,el.dataset.v);break;
     case 'pl-status':bdPipeStatus(id,el.dataset.v);break;
     case 'pl-edit':bdEditLead(id);break;
